@@ -1,0 +1,1 @@
+"""RAG ingest primitives (chunking)."""

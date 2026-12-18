@@ -25,6 +25,7 @@ dependencies = [
     "bcrypt<4.0.0",
     "langfuse>=5.2.0",
     "pgvector>=0.5.1",
+    "tiktoken>=0.14.0",
 ]
 
 [dependency-groups]
