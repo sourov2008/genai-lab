@@ -1,4 +1,9 @@
-"""OpenAI embeddings and cosine similarity helpers."""
+"""OpenAI embeddings and cosine similarity helpers.
+
+``get_embedding`` embeds one string. ``get_embeddings_batch`` embeds many
+strings in chunks of ``batch_size``, preserving input order via each
+response item's ``index``.
+"""
 
 from __future__ import annotations
 
@@ -29,6 +34,46 @@ async def get_embedding(text: str) -> list[float]:
     )
     logger.debug("Embedded text with model=%s", settings.embedding_model)
     return response.data[0].embedding
+
+
+async def get_embeddings_batch(
+    texts: list[str],
+    batch_size: int = 100,
+) -> list[list[float]]:
+    """Return one embedding vector per input string, in input order.
+
+    Args:
+        texts: Strings to embed. Empty list skips the API.
+        batch_size: Maximum strings per embeddings request.
+
+    Returns:
+        Vectors aligned with ``texts``. Each inner list is 1536-dim for
+        ``text-embedding-3-small``.
+
+    Raises:
+        Exception: Propagated from the OpenAI SDK if a batch fails.
+    """
+    if not texts:
+        return []
+
+    settings = get_settings()
+    client = AsyncOpenAI(api_key=settings.openai_api_key)
+    vectors: list[list[float]] = []
+    for start in range(0, len(texts), batch_size):
+        batch = texts[start : start + batch_size]
+        response = await client.embeddings.create(
+            input=batch,
+            model=settings.embedding_model,
+        )
+        by_index = {item.index: item.embedding for item in response.data}
+        vectors.extend(by_index[i] for i in range(len(batch)))
+        logger.debug(
+            "Embedded batch start=%s size=%s model=%s",
+            start,
+            len(batch),
+            settings.embedding_model,
+        )
+    return vectors
 
 
 def cosine_similarity(vec1: list[float], vec2: list[float]) -> float:
