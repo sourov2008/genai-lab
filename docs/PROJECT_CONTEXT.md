@@ -26,11 +26,11 @@
 
 ---
 
-## 3. Progress Tracker (Update this section as you go)
-- **Current Status:** [UPDATE THIS: e.g., Completed up to W20D2]
-- **Last Completed Task:** [UPDATE THIS: e.g., n8n Error Webhook Alerts]
-- **Next Task:** [UPDATE THIS: e.g., W20D3 Daily Eval Digest]
-- **CI/CD Status:** Green (All 22 pytest tests passing).
+## 3. Progress Tracker
+- **Current Status:** Completed up to W21D2 (W20 n8n deferred — see ADR/Deferred section)
+- **Last Completed Task:** W21D2 — Ingest Schema + Cleaning (`contract_chunks` table, migration `70c19985da39`, `app/rag/cleaning.py` 16 tests; W21D1 `app/rag/chunking.py` 11 tests)
+- **Next Task:** W21D3 — Ingest pipeline (`scripts/ingest_chunks.py`: load → clean → chunk → upsert → embed backfill)
+- **CI/CD Status:** Green (RAG suite = 27 tests; confirm exact total before quoting)
 
 ---
 
@@ -81,6 +81,18 @@
 - **Database:** PostgreSQL with `pgvector` chosen over Chroma to keep relational and vector data in one place.
 
 ## 6. Pending Technical Debt (To-Do)
-- [ ] `app/llm/groq_provider.py` needs to be fully implemented and integrated into `factory.py` (Partially done in W16).
-- [ ] Agent LLM calls (`agent_service.py`) do not save to `PromptRun` table (Cost is calculated but not persisted to DB).
-- [ ] Error logging to Database: LLM errors (401, 429) are not saved to `PromptRun.error` yet.
+- [ ] `app/llm/groq_provider.py` — fully implement + wire into `factory.py` (partially W16)
+- [ ] Agent LLM calls (`agent_service.py`) — cost calculated but not persisted to `PromptRun`
+- [ ] LLM error logging — 401/429 errors not saved to `PromptRun.error` yet
+- [ ] `passlib` `crypt` DeprecationWarning — plan replacement with `pwdlib`/`argon2` (W18 auth related)
+
+## 7. Deferred / Skipped (Locked Decisions)
+- **W20 n8n automation** — deferred to post-W24 (optional). Rationale: not on
+  critical path; native FastAPI alternatives (background tasks + webhook
+  endpoints) preferred; ADR recorded. Native `POST /internal/webhooks/llm-error`
+  + `/admin/eval-digest` + cron may land naturally in W23.
+- **W21 Ollama / local models** — skipped in v1 (LOCKED Decision A).
+  Rationale: extraction quality + citation verification is the product;
+  open-weight path = Groq fallback; on-device privacy path deferred to v2.
+- **W21 RAG corpus** — CUAD only (LOCKED Decision B). 30–50 unique CUAD
+  contracts; no ToS / EDGAR / synthetic corpus mixing.
