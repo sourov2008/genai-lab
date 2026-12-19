@@ -27,9 +27,9 @@
 ---
 
 ## 3. Progress Tracker
-- **Current Status:** Completed up to W21D2 (W20 n8n deferred — see ADR/Deferred section)
-- **Last Completed Task:** W21D2 — Ingest Schema + Cleaning (`contract_chunks` table, migration `70c19985da39`, `app/rag/cleaning.py` 16 tests; W21D1 `app/rag/chunking.py` 11 tests)
-- **Next Task:** W21D3 — Ingest pipeline (`scripts/ingest_chunks.py`: load → clean → chunk → upsert → embed backfill)
+- **Current Status:** W21 COMPLETE (W20 n8n deferred — see §7)
+- **Last Completed Task:** W21D5 — W22 query path design (`clausedesk/docs/rag_query_design.md`), W21 wrap-up
+- **Next Task:** W22D1 — RAG query service (`app/services/rag_service.py`) + `POST /rag/ask` endpoint
 - **CI/CD Status:** Green (RAG suite = 27 tests; confirm exact total before quoting)
 
 ---
@@ -85,6 +85,10 @@
 - [ ] Agent LLM calls (`agent_service.py`) — cost calculated but not persisted to `PromptRun`
 - [ ] LLM error logging — 401/429 errors not saved to `PromptRun.error` yet
 - [ ] `passlib` `crypt` DeprecationWarning — plan replacement with `pwdlib`/`argon2` (W18 auth related)
+- [ ] Re-extract clauses on 50 CUAD contracts (restore W19 `clauses` + `clauses.embedding`) —
+      W21D4 wipe removed 29 synthetic clauses; W19 search endpoint + agent
+      `search_similar_clauses` return empty until extraction re-runs.
+      Do NOT do in W22; W23 eval requires this anyway. Est. ~$0.05, 5-10 min.
 
 ## 7. Deferred / Skipped (Locked Decisions)
 - **W20 n8n automation** — deferred to post-W24 (optional). Rationale: not on
@@ -96,3 +100,30 @@
   open-weight path = Groq fallback; on-device privacy path deferred to v2.
 - **W21 RAG corpus** — CUAD only (LOCKED Decision B). 30–50 unique CUAD
   contracts; no ToS / EDGAR / synthetic corpus mixing.
+
+## 8. W21D4 Cleanup + Rebuild Reference
+
+- **Decision:** Full DB wipe + reload instead of surgical delete. Rationale: FK
+  `ON DELETE NO ACTION` on `prompt_runs` / `clauses` / `agent_actions` complicated
+  surgical delete; wipe+reload proves pipeline reproducibility.
+- **Rebuild sequence (canonical, from clean DB):**
+  1. `docker compose stop api`
+  2. `alembic downgrade base` → `alembic upgrade head`
+  3. `python scripts/seed_user.py` (creates user id=1)
+  4. `python scripts/load_cuad.py` (50 unique CUAD contracts; may hit unique
+     constraint on `users_pkey` — if so run `python scripts/sync_db_sequences.py`
+     then re-run `load_cuad.py`)
+  5. `python scripts/ingest_chunks.py` (chunks + embeddings)
+  6. `python scripts/audit_chunks.py` → ALL CHECKS PASSED
+  7. `python scripts/retrieval_smoke.py` → CUAD-only baseline ranking verified
+- **Final baseline (2026-12-19):** 50 CUAD contracts (all ready, id 1-50),
+  1739 chunks (0 NULL embeddings), total tokens 738,470, embedding cost ~$0.0148,
+  `clauses` table empty (W19 extraction deferred to W23), `vector` extension present.
+- **What went wrong before wipe:** 4 non-CUAD contracts (id 51, 53, 54, 55 —
+  synthetic / personal PDF test uploads) leaked into the corpus despite
+  Decision B. Detected in W21D4 retrieval smoke — synthetic text appeared in
+  top-5 with typo-rich content ("termanated", capped liability $10,000).
+  After wipe: CUAD-only corpus, no contamination.
+- **W21 complete (2026-12-19):** Chunking (D1), cleaning+schema (D2),
+  ingest (D3), audit+smoke+wipe+reload (D4), wrap-up+design (D5).
+  W22 design: `clausedesk/docs/rag_query_design.md`. `git tag w21-complete` applied.
