@@ -31,6 +31,18 @@ async def _clear_user_contracts(test_db: AsyncSession) -> None:
     await test_db.commit()
 
 
+async def _upload_contract(
+    client: AsyncClient,
+    filename: str,
+    raw_text: str,
+) -> httpx.Response:
+    """POST a UTF-8 text file as multipart/form-data to the UploadFile route."""
+    return await client.post(
+        "/contracts/",
+        files={"file": (filename, raw_text.encode("utf-8"), "text/plain")},
+    )
+
+
 async def test_create_contract(client: AsyncClient, test_db: AsyncSession) -> None:
     """POST a contract and expect a pending summary payload.
 
@@ -41,10 +53,7 @@ async def test_create_contract(client: AsyncClient, test_db: AsyncSession) -> No
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
 
-    response = await client.post(
-        "/contracts/",
-        data={"filename": "test.pdf", "raw_text": "hello"},
-    )
+    response = await _upload_contract(client, "test.pdf", "hello")
 
     assert response.status_code in {200, 201}
     body = response.json()
@@ -62,10 +71,7 @@ async def test_get_contracts(client: AsyncClient, test_db: AsyncSession) -> None
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
 
-    await client.post(
-        "/contracts/",
-        data={"filename": "test.pdf", "raw_text": "hello"},
-    )
+    await _upload_contract(client, "test.pdf", "hello")
     response = await client.get("/contracts/")
 
     assert response.status_code == 200
@@ -95,10 +101,7 @@ async def test_delete_contract(client: AsyncClient, test_db: AsyncSession) -> No
     """
     await _ensure_seed_user(test_db)
 
-    created = await client.post(
-        "/contracts/",
-        data={"filename": "test.pdf", "raw_text": "hello"},
-    )
+    created = await _upload_contract(client, "test.pdf", "hello")
     contract_id = created.json()["id"]
 
     deleted = await client.delete(f"/contracts/{contract_id}")
@@ -117,10 +120,7 @@ async def test_update_contract(client: AsyncClient, test_db: AsyncSession) -> No
     """
     await _ensure_seed_user(test_db)
     original_raw_text = "hello"
-    created = await client.post(
-        "/contracts/",
-        data={"filename": "test.pdf", "raw_text": original_raw_text},
-    )
+    created = await _upload_contract(client, "test.pdf", original_raw_text)
     contract_id = created.json()["id"]
 
     response = await client.patch(
@@ -145,14 +145,8 @@ async def test_duplicate_filename_returns_409(
         test_db: Isolated SQLite session.
     """
     await _ensure_seed_user(test_db)
-    await client.post(
-        "/contracts/",
-        data={"filename": "duplicate.pdf", "raw_text": "first"},
-    )
-    second = await client.post(
-        "/contracts/",
-        data={"filename": "other.pdf", "raw_text": "second"},
-    )
+    await _upload_contract(client, "duplicate.pdf", "first")
+    second = await _upload_contract(client, "other.pdf", "second")
     second_id = second.json()["id"]
 
     response = await client.patch(
@@ -175,10 +169,7 @@ async def test_pagination(client: AsyncClient, test_db: AsyncSession) -> None:
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
     for name in ("a.pdf", "b.pdf", "c.pdf"):
-        await client.post(
-            "/contracts/",
-            data={"filename": name, "raw_text": "hello"},
-        )
+        await _upload_contract(client, name, "hello")
 
     response = await client.get("/contracts/", params={"limit": 2, "offset": 1})
 
@@ -199,14 +190,8 @@ async def test_filter_by_status(client: AsyncClient, test_db: AsyncSession) -> N
     """
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
-    await client.post(
-        "/contracts/",
-        data={"filename": "pending.pdf", "raw_text": "hello"},
-    )
-    ready = await client.post(
-        "/contracts/",
-        data={"filename": "ready.pdf", "raw_text": "hello"},
-    )
+    await _upload_contract(client, "pending.pdf", "hello")
+    ready = await _upload_contract(client, "ready.pdf", "hello")
     await client.patch(
         f"/contracts/{ready.json()['id']}",
         json={"status": "ready"},
@@ -230,12 +215,10 @@ async def test_extract_contract(client: AsyncClient, test_db: AsyncSession) -> N
     """
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
-    created = await client.post(
-        "/contracts/",
-        data={
-            "filename": "extract.pdf",
-            "raw_text": "This contract allows termination on thirty days notice.",
-        },
+    created = await _upload_contract(
+        client,
+        "extract.pdf",
+        "This contract allows termination on thirty days notice.",
     )
     contract_id = created.json()["id"]
 
@@ -271,12 +254,10 @@ async def test_extract_status_transitions(
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
 
-    created = await client.post(
-        "/contracts/",
-        data={
-            "filename": "status.pdf",
-            "raw_text": "This is a test for termination.",
-        },
+    created = await _upload_contract(
+        client,
+        "status.pdf",
+        "This is a test for termination.",
     )
     assert created.status_code in {200, 201}
     assert created.json()["status"] == "pending"
@@ -318,12 +299,10 @@ async def test_extract_no_clauses(
 
     override_llm.complete = complete_empty  # type: ignore[method-assign]
 
-    created = await client.post(
-        "/contracts/",
-        data={
-            "filename": "greeting.pdf",
-            "raw_text": "This is just a simple greeting.",
-        },
+    created = await _upload_contract(
+        client,
+        "greeting.pdf",
+        "This is just a simple greeting.",
     )
     contract_id = created.json()["id"]
 
@@ -352,12 +331,10 @@ async def test_extract_invalid_json_fails(
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
 
-    created = await client.post(
-        "/contracts/",
-        data={
-            "filename": "invalid.json.pdf",
-            "raw_text": "This contract will not extract.",
-        },
+    created = await _upload_contract(
+        client,
+        "invalid.json.pdf",
+        "This contract will not extract.",
     )
     contract_id = created.json()["id"]
 
@@ -394,15 +371,13 @@ async def test_end_to_end_extraction_flow(
     await _ensure_seed_user(test_db)
     await _clear_user_contracts(test_db)
 
-    created = await client.post(
-        "/contracts/",
-        data={
-            "filename": "e2e_extract.pdf",
-            "raw_text": (
-                "Either party may terminate this agreement with 30 days "
-                "written notice. This is a test for termination."
-            ),
-        },
+    created = await _upload_contract(
+        client,
+        "e2e_extract.pdf",
+        (
+            "Either party may terminate this agreement with 30 days "
+            "written notice. This is a test for termination."
+        ),
     )
     assert created.status_code in {200, 201}
     contract_id = created.json()["id"]
