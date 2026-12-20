@@ -20,8 +20,8 @@ class PromptRun(Base):
     __tablename__ = "prompt_runs"
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
-    contract_id: Mapped[int] = mapped_column(
-        ForeignKey("contracts.id"), index=True, nullable=False
+    contract_id: Mapped[int | None] = mapped_column(
+        ForeignKey("contracts.id"), index=True, nullable=True
     )
     provider: Mapped[str] = mapped_column(String(50), nullable=False)
     model: Mapped[str] = mapped_column(String(100), nullable=False)
@@ -39,4 +39,4 @@ class PromptRun(Base):
     created_at: Mapped[datetime] = mapped_column(
         server_default=func.now(), nullable=False
     )
-    contract: Mapped[Contract] = relationship(back_populates="prompt_runs")
+    contract: Mapped[Contract | None] = relationship(back_populates="prompt_runs")
