@@ -32,6 +32,10 @@
   <form method="POST" action="/ui/contracts/{{ contract.id }}/agent" class="d-inline">
     <button type="submit" class="btn btn-warning ms-2">Run Playbook Check</button>
   </form>
+  <a
+    class="btn btn-primary ms-2"
+    href="{{ url_for('ui_ask_contract', contract_id=contract.id) }}"
+  >Ask a question</a>
 </div>
 
 <div class="card mb-4">

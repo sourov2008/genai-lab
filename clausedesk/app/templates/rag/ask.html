@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Ask a question — {{ contract.filename }}{% endblock %}
+
+{% block content %}
+{% set k_value = form_k if form_k is defined and form_k is not none else 5 %}
+{% set rag_checked = form_rag if form_rag is defined else true %}
+<a
+  class="btn btn-outline-secondary mb-3"
+  href="{{ url_for('ui_contract_detail', contract_id=contract.id) }}"
+>← Back to {{ contract.filename }}</a>
+
+<header class="mb-4">
+  <h1 class="mb-2 fw-bold">Ask a question — {{ contract.filename }}</h1>
+</header>
+
+{% if error %}
+<div class="alert alert-danger mb-3">{{ error }}</div>
+{% endif %}
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header">Question</div>
+  <div class="card-body">
+    <form method="post">
+      <div class="mb-3">
+        <label for="query" class="form-label">Query</label>
+        <textarea
+          name="query"
+          id="query"
+          class="form-control"
+          rows="3"
+          required
+        >{{ form_query or "" }}</textarea>
+      </div>
+      <div class="mb-3">
+        <label for="k" class="form-label">k</label>
+        <select name="k" id="k" class="form-control">
+          <option value="3"{% if k_value == 3 %} selected{% endif %}>3</option>
+          <option value="5"{% if k_value == 5 %} selected{% endif %}>5</option>
+          <option value="10"{% if k_value == 10 %} selected{% endif %}>10</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <input
+          type="checkbox"
+          name="rag"
+          id="rag"
+          value="true"
+          {% if rag_checked %}checked{% endif %}
+        >
+        <label for="rag" class="form-label">Use RAG (ground on contract chunks)</label>
+      </div>
+      <button type="submit" class="btn btn-primary">Ask</button>
+    </form>
+  </div>
+</div>
+
+{% if result is not none %}
+<div class="card shadow-sm mb-4">
+  <div class="card-header d-flex flex-wrap align-items-center gap-2">
+    <span>Answer</span>
+    {% if not result.rag_enabled %}
+    <span class="badge bg-secondary">No-RAG mode</span>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <pre class="mb-0" style="white-space: pre-wrap">{{ result.answer }}</pre>
+  </div>
+</div>
+
+{% if result.citations %}
+<h2 class="h5 mb-3">Citations ({{ result.citations|length }})</h2>
+<div class="card shadow-sm mb-5">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Source</th>
+            <th scope="col">Chunk</th>
+            <th scope="col">Chars</th>
+            <th scope="col">Similarity</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for citation in result.citations %}
+          <tr>
+            <td>{{ citation.source }}</td>
+            <td>{{ citation.chunk_index }}</td>
+            <td>{{ citation.char_start }} – {{ citation.char_end }}</td>
+            <td>{{ "%.3f"|format(citation.similarity) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% elif result.rag_enabled %}
+<p class="text-muted">No citations returned for this query.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -20,9 +20,9 @@ from app.db.session import get_db
 from app.llm.factory import make_llm_provider
 from app.models import AgentAction, User
 from app.models.clause import ClauseStatus
-from app.services import contract_service, extraction_service
-from app.services.agent_service import run_compliance_check
 from app.schemas.auth import UserCreate
+from app.services import contract_service, extraction_service, rag_service
+from app.services.agent_service import run_compliance_check
 from app.services.auth_service import authenticate_user, create_user
 
 router = APIRouter(prefix="/ui", tags=["ui"], include_in_schema=False)
@@ -283,6 +283,130 @@ async def ui_contract_detail(
             "contract": contract,
             "agent_actions": agent_actions,
             "error_message": request.query_params.get("error_message"),
+            "current_user": current_user,
+        },
+    )
+
+
+@router.get("/contracts/{contract_id}/ask")
+async def ui_ask_contract(
+    request: Request,
+    contract_id: int,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> HTMLResponse:
+    """Render the contract question form.
+
+    Args:
+        request: Incoming HTTP request for Jinja2.
+        contract_id: Contract primary key.
+        db: Request-scoped database session.
+        current_user: Authenticated user.
+
+    Returns:
+        HTML ask page for the contract.
+
+    Raises:
+        HTTPException: 404 if the contract is missing or not owned.
+    """
+    contract = await contract_service.get_contract_by_id(db, contract_id, current_user.id)
+    if contract is None:
+        raise HTTPException(status_code=404, detail="Contract not found")
+    return templates.TemplateResponse(
+        request=request,
+        name="rag/ask.html",
+        context={
+            "request": request,
+            "contract": contract,
+            "result": None,
+            "error": None,
+            "form_query": "",
+            "form_k": 5,
+            "form_rag": True,
+            "current_user": current_user,
+        },
+    )
+
+
+@router.post("/contracts/{contract_id}/ask")
+async def ui_ask_contract_submit(
+    request: Request,
+    contract_id: int,
+    query: str = Form(...),
+    k: int = Form(5),
+    rag: str | None = Form(None),
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+) -> HTMLResponse:
+    """Answer a question against a contract and re-render the ask page.
+
+    Args:
+        request: Incoming HTTP request for Jinja2.
+        contract_id: Contract primary key.
+        query: Form question text.
+        k: Retrieval depth from the form select.
+        rag: Checkbox value; present when RAG is enabled.
+        db: Request-scoped database session.
+        current_user: Authenticated user.
+
+    Returns:
+        HTML ask page with the answer, or a form error.
+
+    Raises:
+        HTTPException: 404 if the contract is missing or not owned.
+    """
+    contract = await contract_service.get_contract_by_id(db, contract_id, current_user.id)
+    if contract is None:
+        raise HTTPException(status_code=404, detail="Contract not found")
+    rag_bool = rag is not None
+    if not query.strip():
+        return templates.TemplateResponse(
+            request=request,
+            name="rag/ask.html",
+            context={
+                "request": request,
+                "contract": contract,
+                "result": None,
+                "error": "Query must not be empty.",
+                "form_query": "",
+                "form_k": k,
+                "form_rag": rag_bool,
+                "current_user": current_user,
+            },
+        )
+    if k < 1 or k > 10:
+        return templates.TemplateResponse(
+            request=request,
+            name="rag/ask.html",
+            context={
+                "request": request,
+                "contract": contract,
+                "result": None,
+                "error": "k must be between 1 and 10.",
+                "form_query": query,
+                "form_k": k,
+                "form_rag": rag_bool,
+                "current_user": current_user,
+            },
+        )
+    result = await rag_service.answer(
+        db,
+        query=query.strip(),
+        k=k,
+        contract_id=contract_id,
+        rag=rag_bool,
+    )
+    return templates.TemplateResponse(
+        request=request,
+        name="rag/ask.html",
+        context={
+            "request": request,
+            "contract": contract,
+            "result": result,
+            "error": None,
+            "form_query": query,
+            "form_k": k,
+            "form_rag": rag_bool,
             "current_user": current_user,
         },
     )
