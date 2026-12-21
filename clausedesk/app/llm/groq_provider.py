@@ -57,7 +57,11 @@ class GroqProvider(LLMProvider):
         """
         started = time.monotonic()
         request_id = uuid.uuid4().hex[:12]
-        messages = [m.model_dump() for m in request.messages]
+        # Groq API rejects `name: null` on role: system; Pydantic's default
+        # model_dump() includes None values. exclude_none=True omits unset fields
+        # so Groq accepts the payload (OpenAI tolerates nulls, so OpenAIProvider
+        # is unaffected).
+        messages = [m.model_dump(exclude_none=True) for m in request.messages]
         create_kwargs: dict = {
             "model": self._model,
             "messages": messages,

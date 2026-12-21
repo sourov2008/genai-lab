@@ -19,9 +19,20 @@ def make_llm_provider(settings: Settings) -> LLMProvider:
         OpenAI (optionally wrapped with Groq fallback) or Groq alone.
 
     Raises:
-        ValueError: If the provider name is not supported.
+        ValueError: If the provider name is not supported, or Groq is
+            selected without ``GROQ_API_KEY``.
     """
-    if settings.llm_provider == "openai":
+    provider_name = settings.llm_provider.lower().strip()
+    if provider_name == "groq":
+        if not settings.groq_api_key:
+            raise ValueError("LLM_PROVIDER=groq but GROQ_API_KEY is not set")
+        return GroqProvider(
+            settings.groq_api_key,
+            settings.groq_model,
+            settings.llm_timeout_s,
+            pricing=settings.model_pricing.get(settings.groq_model),
+        )
+    if provider_name == "openai":
         primary = OpenAIProvider(
             settings.openai_api_key,
             settings.openai_model,
@@ -29,22 +40,15 @@ def make_llm_provider(settings: Settings) -> LLMProvider:
             pricing=settings.model_pricing.get(settings.openai_model),
         )
         if settings.groq_api_key:
-            fallback = GroqProvider(
+            secondary = GroqProvider(
                 settings.groq_api_key,
                 settings.groq_model,
                 settings.llm_timeout_s,
                 pricing=settings.model_pricing.get(settings.groq_model),
             )
-            return FallbackProvider(primary, fallback)
+            return FallbackProvider(primary=primary, fallback=secondary)
         return primary
-    elif settings.llm_provider == "groq":
-        return GroqProvider(
-            settings.groq_api_key,
-            settings.groq_model,
-            settings.llm_timeout_s,
-            pricing=settings.model_pricing.get(settings.groq_model),
-        )
-    raise ValueError(f"Unsupported LLM provider: {settings.llm_provider}")
+    raise ValueError(f"Unknown LLM_PROVIDER: {provider_name}")
 
 
 def get_llm() -> LLMProvider:

@@ -23,6 +23,7 @@ async def main() -> None:
         ]
     )
     response = await provider.complete(req)
+    print(f"provider={response.provider} model={response.model}")
     print(response.text)
     print(
         f"tokens in={response.usage.input_tokens} "
