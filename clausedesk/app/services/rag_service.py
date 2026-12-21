@@ -219,25 +219,48 @@ async def _complete(
 async def _persist_prompt_run(
     session: AsyncSession,
     *,
-    response: LLMResponse,
+    response: LLMResponse | None = None,
     latency_ms: int,
     contract_id: int | None,
     prompt_version: str,
-    parsed_json: dict[str, Any],
+    parsed_json: dict[str, Any] | None = None,
+    error: str | None = None,
 ) -> PromptRun:
     """Insert a ``PromptRun`` using the extraction-service field mapping."""
+    settings = get_settings()
+    if response is not None:
+        provider = response.provider
+        model = response.model
+        raw_response = response.text
+        input_tokens = response.usage.input_tokens
+        output_tokens = response.usage.output_tokens
+        cost_usd = response.usage.cost_usd
+        request_id = response.request_id
+    else:
+        provider = settings.llm_provider
+        model = (
+            settings.groq_model
+            if settings.llm_provider == "groq"
+            else settings.openai_model
+        )
+        raw_response = None
+        input_tokens = 0
+        output_tokens = 0
+        cost_usd = 0.0
+        request_id = None
     prompt_run = PromptRun(
         contract_id=contract_id,
-        provider=response.provider,
-        model=response.model,
+        provider=provider,
+        model=model,
         prompt_version=prompt_version,
-        raw_response=response.text,
+        raw_response=raw_response,
         parsed_json=parsed_json,
-        input_tokens=response.usage.input_tokens,
-        output_tokens=response.usage.output_tokens,
-        cost_usd=response.usage.cost_usd,
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        cost_usd=cost_usd,
         latency_ms=latency_ms,
-        request_id=response.request_id,
+        request_id=request_id,
+        error=error,
     )
     session.add(prompt_run)
     await session.commit()
@@ -286,7 +309,19 @@ async def answer_with_rag(
     system_prompt, user_template = _split_prompt(raw_prompt)
     user_message = user_template.format(query=query, chunks_block=chunks_block)
 
-    response, latency_ms = await _complete(system_prompt, user_message)
+    started = time.perf_counter()
+    try:
+        response, latency_ms = await _complete(system_prompt, user_message)
+    except Exception as exc:
+        latency_ms = int((time.perf_counter() - started) * 1000)
+        await _persist_prompt_run(
+            session,
+            latency_ms=latency_ms,
+            contract_id=contract_id,
+            prompt_version=RAG_PROMPT_VERSION,
+            error=f"{type(exc).__name__}: {exc}",
+        )
+        raise
     answer_text = response.text
     citations = parse_citations(answer_text, chunks)
     prompt_run = await _persist_prompt_run(
@@ -327,7 +362,19 @@ async def answer_without_rag(
     system_prompt, user_template = _split_prompt(raw_prompt)
     user_message = user_template.format(query=query)
 
-    response, latency_ms = await _complete(system_prompt, user_message)
+    started = time.perf_counter()
+    try:
+        response, latency_ms = await _complete(system_prompt, user_message)
+    except Exception as exc:
+        latency_ms = int((time.perf_counter() - started) * 1000)
+        await _persist_prompt_run(
+            session,
+            latency_ms=latency_ms,
+            contract_id=contract_id,
+            prompt_version=NO_RAG_PROMPT_VERSION,
+            error=f"{type(exc).__name__}: {exc}",
+        )
+        raise
     answer_text = response.text
     prompt_run = await _persist_prompt_run(
         session,

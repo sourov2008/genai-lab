@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 
 from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -76,11 +77,39 @@ async def extract_clauses_from_contract(
     # 1. with_retry handles network/server errors (e.g., 429, 5xx, Timeouts).
     # 2. The for-loop handles parsing errors (malformed JSON or schema misses).
     for attempt in (1, 2):
-        response = await with_retry(lambda: llm.complete(request))
+        started = time.perf_counter()
+        try:
+            response = await with_retry(lambda: llm.complete(request))
+        except Exception as exc:
+            latency_ms = int((time.perf_counter() - started) * 1000)
+            error_run = PromptRun(
+                contract_id=contract.id,
+                provider=settings.llm_provider,
+                model=(
+                    settings.groq_model
+                    if settings.llm_provider == "groq"
+                    else settings.openai_model
+                ),
+                prompt_version=settings.prompt_version,
+                raw_response=None,
+                parsed_json=None,
+                input_tokens=0,
+                output_tokens=0,
+                cost_usd=0.0,
+                latency_ms=latency_ms,
+                request_id=None,
+                error=f"{type(exc).__name__}: {exc}",
+            )
+            db.add(error_run)
+            contract.status = ContractStatus.FAILED.value
+            await db.commit()
+            await send_error_alert(contract.id, str(exc))
+            raise
         prompt_run = PromptRun(
             contract_id=contract.id,
             provider=response.provider,
             model=response.model,
+            prompt_version=settings.prompt_version,
             raw_response=response.text,
             input_tokens=response.usage.input_tokens,
             output_tokens=response.usage.output_tokens,

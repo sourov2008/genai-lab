@@ -64,8 +64,9 @@ class GroqProvider(LLMProvider):
             "temperature": request.temperature,
             "max_tokens": request.max_tokens,
         }
-        if request.response_format is not None:
-            create_kwargs["response_format"] = request.response_format
+        response_format = self._normalize_response_format(request.response_format)
+        if response_format is not None:
+            create_kwargs["response_format"] = response_format
         try:
             raw = await self._client.chat.completions.create(**create_kwargs)
         except groq.APIStatusError as exc:
@@ -94,6 +95,26 @@ class GroqProvider(LLMProvider):
             latency_ms=latency_ms,
             request_id=request_id,
         )
+
+    def _normalize_response_format(self, response_format: object | None) -> object | None:
+        """Map OpenAI ``json_schema`` to Groq ``json_object``; otherwise pass through.
+
+        Args:
+            response_format: Dict, pydantic-like object, or None from ``LLMRequest``.
+
+        Returns:
+            ``{"type": "json_object"}`` when the format type is ``json_schema``,
+            otherwise the original value.
+        """
+        if response_format is None:
+            return None
+        if isinstance(response_format, dict):
+            if response_format.get("type") == "json_schema":
+                return {"type": "json_object"}
+            return response_format
+        if getattr(response_format, "type", None) == "json_schema":
+            return {"type": "json_object"}
+        return response_format
 
     def _raise_for_status(self, exc: APIStatusError) -> None:
         """Map a Groq HTTP error to a typed `LLMError` and raise it."""
