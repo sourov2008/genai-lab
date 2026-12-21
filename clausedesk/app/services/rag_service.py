@@ -26,7 +26,7 @@ from app.llm.embeddings import get_embedding
 from app.llm.factory import make_llm_provider
 from app.llm.prompt_loader import load_prompt
 from app.llm.retry import with_retry
-from app.models import ContractChunk, PromptRun
+from app.models import Contract, ContractChunk, PromptRun
 
 logger = logging.getLogger(__name__)
 
@@ -75,6 +75,7 @@ class RagAnswer:
 async def retrieve_chunks(
     session: AsyncSession,
     query_vec: list[float],
+    user_id: int,
     k: int = 5,
     contract_id: int | None = None,
 ) -> list[RetrievedChunk]:
@@ -83,9 +84,14 @@ async def retrieve_chunks(
     Uses the same pgvector pattern as ``scripts/retrieval_smoke.py``:
     ``ContractChunk.embedding.cosine_distance`` ordered ascending.
 
+    Filters chunks by contract ownership (``Contract.user_id == user_id``).
+    Covers both corpus-wide (``contract_id=None``) and contract-scoped
+    (``contract_id=N``) — wrong-owner returns empty.
+
     Args:
         session: Open async database session.
         query_vec: Query embedding (already computed; 1536-dim).
+        user_id: Owner whose contracts may be retrieved.
         k: Maximum rows to return (1–10).
         contract_id: If set, restrict hits to that contract.
 
@@ -101,7 +107,11 @@ async def retrieve_chunks(
         raise ValueError("query_vec must not be empty")
 
     distance_expr = ContractChunk.embedding.cosine_distance(query_vec)
-    stmt = select(ContractChunk, distance_expr.label("distance"))
+    stmt = (
+        select(ContractChunk, distance_expr.label("distance"))
+        .join(Contract, ContractChunk.contract_id == Contract.id)
+        .where(Contract.user_id == user_id)
+    )
     if contract_id is not None:
         stmt = stmt.where(ContractChunk.contract_id == contract_id)
     stmt = stmt.order_by(distance_expr.asc()).limit(k)
@@ -238,6 +248,7 @@ async def _persist_prompt_run(
 async def answer_with_rag(
     session: AsyncSession,
     query: str,
+    user_id: int,
     k: int = 5,
     contract_id: int | None = None,
 ) -> RagAnswer:
@@ -246,6 +257,7 @@ async def answer_with_rag(
     Args:
         session: Open async database session.
         query: User question (embedded before retrieval).
+        user_id: Owner whose contracts may be retrieved.
         k: Maximum chunks to retrieve (1–10).
         contract_id: Optional contract scope; ``None`` searches the corpus.
 
@@ -253,7 +265,7 @@ async def answer_with_rag(
         Answer, citations, and the persisted ``PromptRun`` id when the LLM ran.
     """
     query_vec = await get_embedding(query)
-    chunks = await retrieve_chunks(session, query_vec, k=k, contract_id=contract_id)
+    chunks = await retrieve_chunks(session, query_vec, user_id, k=k, contract_id=contract_id)
     if not chunks:
         if contract_id is not None:
             return RagAnswer(
@@ -336,6 +348,7 @@ async def answer_without_rag(
 async def answer(
     session: AsyncSession,
     query: str,
+    user_id: int,
     k: int = 5,
     contract_id: int | None = None,
     rag: bool = True,
@@ -345,6 +358,7 @@ async def answer(
     Args:
         session: Open async database session.
         query: User question.
+        user_id: Owner whose contracts may be retrieved when ``rag`` is true.
         k: Retrieval depth when ``rag`` is true.
         contract_id: Optional contract scope.
         rag: If true, ground on retrieved chunks; otherwise general knowledge.
@@ -353,5 +367,5 @@ async def answer(
         The ``RagAnswer`` from the selected path.
     """
     if rag:
-        return await answer_with_rag(session, query, k=k, contract_id=contract_id)
+        return await answer_with_rag(session, query, user_id=user_id, k=k, contract_id=contract_id)
     return await answer_without_rag(session, query, contract_id=contract_id)

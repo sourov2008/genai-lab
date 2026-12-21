@@ -101,7 +101,7 @@ async def test_answer_with_rag_empty_chunks_contract_scoped_no_llm_call() -> Non
             return_value=[],
         ),
     ):
-        result = await answer_with_rag(session, "q", k=5, contract_id=7)
+        result = await answer_with_rag(session, "q", user_id=1, k=5, contract_id=7)
 
     assert result.answer == "This contract has no chunk index."
     assert result.citations == []
@@ -126,7 +126,7 @@ async def test_answer_with_rag_empty_chunks_corpus_wide() -> None:
             return_value=[],
         ),
     ):
-        result = await answer_with_rag(session, "q", k=5, contract_id=None)
+        result = await answer_with_rag(session, "q", user_id=1, k=5, contract_id=None)
 
     assert result.answer == "No indexed chunks are available."
     assert result.citations == []
@@ -150,7 +150,7 @@ async def test_answer_dispatcher_rag_true_routes_to_with_rag() -> None:
             new_callable=AsyncMock,
         ) as without_rag,
     ):
-        result = await answer(session, "q", rag=True)
+        result = await answer(session, "q", user_id=1, rag=True)
 
     assert result == expected
     with_rag.assert_awaited_once()
@@ -172,7 +172,7 @@ async def test_answer_dispatcher_rag_false_routes_to_without_rag() -> None:
             return_value=expected,
         ) as without_rag,
     ):
-        result = await answer(session, "q", rag=False)
+        result = await answer(session, "q", user_id=1, rag=False)
 
     assert result == expected
     without_rag.assert_awaited_once()

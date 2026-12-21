@@ -30,10 +30,10 @@ async def ask_rag(
     Returns:
         Answer, citations, rag flag, and PromptRun id from the service.
     """
-    _ = current_user
     result = await rag_service.answer(
         session,
         query=body.query,
+        user_id=current_user.id,
         k=body.k,
         contract_id=body.contract_id,
         rag=body.rag,

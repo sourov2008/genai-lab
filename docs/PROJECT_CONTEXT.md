@@ -27,9 +27,9 @@
 ---
 
 ## 3. Progress Tracker
-- **Current Status:** W21 COMPLETE (W20 n8n deferred — see §7)
-- **Last Completed Task:** W21D5 — W22 query path design (`clausedesk/docs/rag_query_design.md`), W21 wrap-up
-- **Next Task:** W22D1 — RAG query service (`app/services/rag_service.py`) + `POST /rag/ask` endpoint
+- **Current Status:** W22 COMPLETE (W20 n8n deferred — see §7)
+- **Last Completed Task:** W22D5 — multi-tenant security fix (user_id filter on retrieve_chunks), E2E verification, W22 wrap-up
+- **Next Task:** W23D1 — re-extract clauses on 50 CUAD + LLM error logging + Groq provider inspect (pending debt cleanup)
 - **CI/CD Status:** Green (RAG suite = 27 tests; confirm exact total before quoting)
 
 ---
@@ -89,6 +89,12 @@
       W21D4 wipe removed 29 synthetic clauses; W19 search endpoint + agent
       `search_similar_clauses` return empty until extraction re-runs.
       Do NOT do in W22; W23 eval requires this anyway. Est. ~$0.05, 5-10 min.
+- [ ] `PromptRun.user_id` column (multi-tenant cost attribution; W22D5
+      security fix covers data leak, but PromptRun rows still not attributed
+      per-user — W23 migration)
+- [ ] Auto-ingest hook: uploaded/extracted contracts do not auto-populate
+      `contract_chunks` — production gap; currently manual
+      `scripts/ingest_chunks.py --contract-id <id>`. W24 polish or post-W24.
 
 ## 7. Deferred / Skipped (Locked Decisions)
 - **W20 n8n automation** — deferred to post-W24 (optional). Rationale: not on
@@ -127,3 +133,9 @@
 - **W21 complete (2026-12-19):** Chunking (D1), cleaning+schema (D2),
   ingest (D3), audit+smoke+wipe+reload (D4), wrap-up+design (D5).
   W22 design: `clausedesk/docs/rag_query_design.md`. `git tag w21-complete` applied.
+- **W22 complete (2026-12-20):** RAG query path — retrieval service
+  (D1), answer generation + backend-verified citations (D2), POST /rag/ask
+  endpoint (D3), ask UI (D4), multi-tenant security fix + E2E + wrap-up (D5).
+  Security: `retrieve_chunks` joins Contract + filters by user_id — covers
+  corpus-wide and wrong-owner vectors. Design doc:
+  `clausedesk/docs/rag_query_design.md`. `git tag w22-complete` applied.

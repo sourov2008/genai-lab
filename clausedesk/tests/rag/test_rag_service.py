@@ -54,7 +54,7 @@ async def test_retrieve_chunks_maps_rows_to_dataclasses() -> None:
     session = AsyncMock()
     session.execute.return_value = fake_result
 
-    results = await retrieve_chunks(session, query_vec=_QUERY_VEC, k=5)
+    results = await retrieve_chunks(session, query_vec=_QUERY_VEC, user_id=1, k=5)
 
     assert len(results) == 2
     assert isinstance(results[0], RetrievedChunk)
@@ -79,7 +79,7 @@ async def test_retrieve_chunks_empty_result_returns_empty_list() -> None:
     session = AsyncMock()
     session.execute.return_value = fake_result
 
-    results = await retrieve_chunks(session, query_vec=_QUERY_VEC)
+    results = await retrieve_chunks(session, query_vec=_QUERY_VEC, user_id=1)
 
     assert results == []
 
@@ -91,9 +91,10 @@ async def test_retrieve_chunks_contract_id_filter_in_stmt() -> None:
     session = AsyncMock()
     session.execute = AsyncMock(return_value=fake_result_empty)
 
-    await retrieve_chunks(session, query_vec=_QUERY_VEC, k=3, contract_id=7)
+    await retrieve_chunks(session, query_vec=_QUERY_VEC, user_id=1, k=3, contract_id=7)
 
     sql = _stmt_sql(session)
+    assert "contracts.user_id =" in sql
     assert "contract_chunks.contract_id =" in sql
     assert "LIMIT" in sql
 
@@ -105,10 +106,29 @@ async def test_retrieve_chunks_no_contract_id_filter_omits_where() -> None:
     session = AsyncMock()
     session.execute = AsyncMock(return_value=fake_result_empty)
 
-    await retrieve_chunks(session, query_vec=_QUERY_VEC, k=3, contract_id=None)
+    await retrieve_chunks(session, query_vec=_QUERY_VEC, user_id=1, k=3, contract_id=None)
 
     sql = _stmt_sql(session)
-    assert "contract_chunks.contract_id =" not in sql
+    assert "contracts.user_id =" in sql
+    # JOIN ON uses ``contract_chunks.contract_id = contracts.id``; the WHERE
+    # must not also filter by contract id when ``contract_id`` is None.
+    where_sql = sql.split("WHERE", 1)[1] if "WHERE" in sql else ""
+    assert "contract_chunks.contract_id =" not in where_sql
+
+
+async def test_retrieve_chunks_user_id_filter_in_stmt() -> None:
+    """``user_id`` always joins ``contracts`` and filters ``contracts.user_id``."""
+    fake_result_empty = MagicMock()
+    fake_result_empty.all.return_value = []
+    session = AsyncMock()
+    session.execute = AsyncMock(return_value=fake_result_empty)
+
+    await retrieve_chunks(session, query_vec=_QUERY_VEC, user_id=42, k=3)
+
+    stmt = session.execute.call_args.args[0]
+    sql = str(stmt.compile(compile_kwargs={"literal_binds": False}))
+    assert "contracts.user_id =" in sql
+    # literal_binds=False binds user_id as a parameter, so "42" is not inlined.
 
 
 async def test_retrieve_chunks_k_out_of_bounds_raises() -> None:
@@ -116,7 +136,7 @@ async def test_retrieve_chunks_k_out_of_bounds_raises() -> None:
     session = AsyncMock()
     for k in (0, -1, 11):
         with pytest.raises(ValueError):
-            await retrieve_chunks(session, query_vec=_QUERY_VEC, k=k)
+            await retrieve_chunks(session, query_vec=_QUERY_VEC, user_id=1, k=k)
     session.execute.assert_not_called()
 
 
@@ -124,7 +144,7 @@ async def test_retrieve_chunks_empty_query_vec_raises() -> None:
     """Empty ``query_vec`` raises ``ValueError``."""
     session = AsyncMock()
     with pytest.raises(ValueError):
-        await retrieve_chunks(session, query_vec=[])
+        await retrieve_chunks(session, query_vec=[], user_id=1)
     session.execute.assert_not_called()
 
 

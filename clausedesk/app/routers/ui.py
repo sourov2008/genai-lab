@@ -392,6 +392,7 @@ async def ui_ask_contract_submit(
     result = await rag_service.answer(
         db,
         query=query.strip(),
+        user_id=current_user.id,
         k=k,
         contract_id=contract_id,
         rag=rag_bool,
