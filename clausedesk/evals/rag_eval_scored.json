@@ -1,0 +1,418 @@
+{
+  "run_id": "2026-12-21T23:35:42.820429+00:00",
+  "source_results_run_id": "2026-12-21T23:29:24.859940+00:00",
+  "source_golden_set_version": "1.0",
+  "judge_prompt_version": "rag_judge_v1",
+  "judge_model": "openai",
+  "scored_results": [
+    {
+      "query_id": "q01",
+      "query": "What is the governing law?",
+      "contract_id": null,
+      "expected_clause_type": "governing_law",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim in the answer is directly supported by the cited chunks, which clearly state the governing laws for both agreements as New York and Delaware, respectively.",
+          "relevance_reasoning": "The answer directly addresses the query about the governing law, providing specific information for both agreements as expected.",
+          "judge_prompt_run_id": 104
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer accurately describes the concept of governing law in contracts, which aligns with general legal knowledge. Since there are no cited chunks, the score reflects the factual accuracy of the information provided.",
+          "relevance_reasoning": "The answer directly addresses the query about governing law, providing a clear explanation of its meaning and significance in contracts, thus fully answering the question.",
+          "judge_prompt_run_id": 105
+        }
+      }
+    },
+    {
+      "query_id": "q02",
+      "query": "What are the payment terms?",
+      "contract_id": null,
+      "expected_clause_type": "payment_terms",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim made in the answer is directly supported by the cited chunks. The details regarding payment methods, interest rates, late fees, and tax responsibilities are all accurately reflected in the provided text, ensuring complete alignment with the source material.",
+          "relevance_reasoning": "The answer directly addresses the query about payment terms by outlining specific conditions and obligations related to payments as expected. It thoroughly covers the relevant aspects of payment terms, making it fully relevant to the question asked.",
+          "judge_prompt_run_id": 106
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides a general overview of payment terms that aligns with established legal knowledge, and since there are no cited chunks, it is evaluated based on factual accuracy. The information presented is accurate and relevant to the concept of payment terms in contracts.",
+          "relevance_reasoning": "The answer directly addresses the query about payment terms by explaining what they are and providing examples, thus fully answering the question.",
+          "judge_prompt_run_id": 107
+        }
+      }
+    },
+    {
+      "query_id": "q03",
+      "query": "What is the termination provision?",
+      "contract_id": null,
+      "expected_clause_type": "termination",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim in the answer is directly supported by the cited chunks, accurately reflecting the termination provisions outlined in the contract. The details regarding material breach, safety concerns, bankruptcy, and immediate termination are all explicitly mentioned in the cited texts, confirming the accuracy of the response.",
+          "relevance_reasoning": "The answer directly addresses the query about the termination provision by providing a comprehensive overview of the relevant clauses. It fully covers the expected clause type, ensuring that the response is both relevant and informative.",
+          "judge_prompt_run_id": 108
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer accurately describes the termination provision in a contract, including its purpose and typical contents, which aligns with general legal knowledge about such clauses. Since there are no cited chunks, the assessment is based on the factual accuracy of the information provided, which is correct.",
+          "relevance_reasoning": "The answer directly addresses the query about the termination provision by explaining what it is and what it typically includes, thus fully answering the question.",
+          "judge_prompt_run_id": 109
+        }
+      }
+    },
+    {
+      "query_id": "q04",
+      "query": "What is the limitation of liability?",
+      "contract_id": null,
+      "expected_clause_type": "liability_cap",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim made in the answer is directly supported by the cited chunks, accurately reflecting the limitations of liability as described in the provided texts. The answer correctly summarizes the key points regarding direct damages and the exceptions to the limitation of liability.",
+          "relevance_reasoning": "The answer directly addresses the query about the limitation of liability by providing a comprehensive explanation of the clause type expected. It fully covers the relevant aspects of liability caps, including the types of damages waived and the exceptions, making it highly relevant.",
+          "judge_prompt_run_id": 110
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer accurately describes the concept of limitation of liability in legal contracts, aligning with general legal knowledge. Although there are no cited chunks, the information provided is factually correct and reflects standard legal principles.",
+          "relevance_reasoning": "The answer directly addresses the query about limitation of liability by explaining its definition, purpose, and common practices in contracts, fully meeting the expectations for the clause type.",
+          "judge_prompt_run_id": 111
+        }
+      }
+    },
+    {
+      "query_id": "q05",
+      "query": "What confidentiality obligations are specified?",
+      "contract_id": null,
+      "expected_clause_type": "confidentiality",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim made in the answer is directly supported by the cited chunks, accurately reflecting the confidentiality obligations outlined in the provided texts. The details regarding the handling of Confidential Information, exceptions, and the survival of obligations are all consistent with the cited sources.",
+          "relevance_reasoning": "The answer directly addresses the query about confidentiality obligations by listing and explaining the relevant clauses, fully aligning with the expected clause type. It comprehensively covers the key aspects of confidentiality as specified in the query.",
+          "judge_prompt_run_id": 112
+        },
+        "no_rag": {
+          "faithfulness": 3,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides a general overview of typical confidentiality obligations, but since there are no cited chunks, it cannot be fully verified against specific texts. Some claims may not be universally applicable to all contracts, leading to partial support for the claims made.",
+          "relevance_reasoning": "The answer directly addresses the query about confidentiality obligations by outlining key elements typically found in such clauses, thus fully answering the question.",
+          "judge_prompt_run_id": 113
+        }
+      }
+    },
+    {
+      "query_id": "q06",
+      "query": "Who owns the intellectual property?",
+      "contract_id": null,
+      "expected_clause_type": "ip_ownership",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim made in the answer is directly supported by the cited chunks, which detail the ownership of intellectual property in various contexts, including employees, contractors, and specific agreements between parties.",
+          "relevance_reasoning": "The answer directly addresses the query about who owns the intellectual property by summarizing the relevant clauses and providing a clear understanding of ownership based on contractual agreements.",
+          "judge_prompt_run_id": 114
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides accurate and general legal knowledge regarding intellectual property ownership, which aligns with established principles in IP law. Since there are no cited chunks, the evaluation is based on the factual accuracy of the claims made, which are correct.",
+          "relevance_reasoning": "The answer directly addresses the query about who owns intellectual property by explaining the factors that determine ownership, such as creation context and agreements, thus fully answering the question.",
+          "judge_prompt_run_id": 115
+        }
+      }
+    },
+    {
+      "query_id": "q07",
+      "query": "Does the agreement automatically renew?",
+      "contract_id": null,
+      "expected_clause_type": "renewal",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer accurately reflects the information provided in the cited chunk, specifically stating that the agreement automatically renews for annual periods unless notice of non-renewal is given, which is directly supported by the text in chunk [1].",
+          "relevance_reasoning": "The answer directly addresses the query about whether the agreement automatically renews, providing a clear and complete response that aligns with the expected clause type of renewal.",
+          "judge_prompt_run_id": 116
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer is factually accurate regarding general legal knowledge about automatic renewal clauses in contracts, which aligns with the expected clause type. Since there are no specific cited chunks, the answer is evaluated based on its correctness in the context of legal principles.",
+          "relevance_reasoning": "The answer directly addresses the query about automatic renewal by explaining that it depends on the contract's terms and advising on how to find that information, thus fully answering the question.",
+          "judge_prompt_run_id": 117
+        }
+      }
+    },
+    {
+      "query_id": "q08",
+      "query": "What are the non-compete restrictions?",
+      "contract_id": null,
+      "expected_clause_type": "non_compete",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim in the answer is directly supported by the cited chunks, accurately reflecting the non-compete restrictions outlined in the provided texts. The details regarding the Franchisee's obligations during and after the term of the Agreement, as well as the responsibilities of Owners and employees, are all consistent with the cited sections.",
+          "relevance_reasoning": "The answer directly and fully addresses the query about non-compete restrictions, providing a comprehensive overview of the relevant clauses and their implications. It covers all aspects expected in a non-compete clause, making it highly relevant to the question.",
+          "judge_prompt_run_id": 118
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides accurate and general information about non-compete restrictions that aligns with established legal knowledge, even though it does not cite specific chunks. All claims made are consistent with what is generally understood about non-compete clauses.",
+          "relevance_reasoning": "The answer directly addresses the query regarding non-compete restrictions by explaining their purpose, key aspects, and enforceability, thus fully answering the question.",
+          "judge_prompt_run_id": 119
+        }
+      }
+    },
+    {
+      "query_id": "q09",
+      "query": "Which jurisdiction's laws govern the agreements?",
+      "contract_id": null,
+      "expected_clause_type": "governing_law",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim in the answer is directly supported by the cited chunks, which explicitly state that the laws of the State of Delaware govern the agreements as outlined in both Section 6.6 and Section 11.03.",
+          "relevance_reasoning": "The answer directly addresses the query regarding which jurisdiction's laws govern the agreements, providing a complete and accurate response based on the expected clause type.",
+          "judge_prompt_run_id": 120
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides accurate general legal knowledge about governing law clauses in contracts, which aligns with the expected information despite lacking specific citations. It correctly explains how governing law is typically determined in agreements.",
+          "relevance_reasoning": "The answer directly addresses the query about governing law by explaining how it is usually specified in contracts and what to consider if it is not present, thus fully answering the question.",
+          "judge_prompt_run_id": 121
+        }
+      }
+    },
+    {
+      "query_id": "q10",
+      "query": "How can the agreements be terminated early?",
+      "contract_id": null,
+      "expected_clause_type": "termination",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim made in the answer is directly supported by the cited chunks, accurately reflecting the conditions under which the agreements can be terminated early, including mutual termination rights, material breach, safety concerns, bankruptcy, convenience, and change of control.",
+          "relevance_reasoning": "The answer directly addresses the query about how agreements can be terminated early by providing a comprehensive list of conditions, which aligns perfectly with the expected clause type of termination.",
+          "judge_prompt_run_id": 122
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides general legal knowledge about early termination of agreements, which is accurate and aligns with common legal principles. Since there are no cited chunks, the evaluation is based on the factual accuracy of the claims, which are all valid.",
+          "relevance_reasoning": "The answer directly addresses the query about how agreements can be terminated early, covering various methods and considerations relevant to the topic.",
+          "judge_prompt_run_id": 123
+        }
+      }
+    },
+    {
+      "query_id": "q11",
+      "query": "What kind of liability protections exist?",
+      "contract_id": null,
+      "expected_clause_type": "liability_cap",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim made in the answer is directly supported by the cited chunks, which detail various liability protections such as insurance requirements, limitations on liability, third-party liability, indemnification, and self-insurance. The answer accurately reflects the content of the cited texts without introducing unsupported claims.",
+          "relevance_reasoning": "The answer directly addresses the query about liability protections by providing a comprehensive overview of different types of liability protections that exist, which aligns perfectly with the expected clause type of liability cap. It fully answers the question without any omissions.",
+          "judge_prompt_run_id": 124
+        },
+        "no_rag": {
+          "faithfulness": 3,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides a range of liability protections that are generally accurate and reflect common legal principles. However, since there are no cited chunks, it cannot be fully verified against specific texts, leading to a score of 3 for partial support of claims.",
+          "relevance_reasoning": "The answer directly addresses the query about liability protections and provides a comprehensive overview of various types, making it fully relevant to the question asked.",
+          "judge_prompt_run_id": 125
+        }
+      }
+    },
+    {
+      "query_id": "q12",
+      "query": "Are there automatic renewal provisions?",
+      "contract_id": null,
+      "expected_clause_type": "renewal",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer accurately reflects the information provided in the cited chunk, stating that the agreement will automatically renew unless notice of non-renewal is given, which is directly supported by the text.",
+          "relevance_reasoning": "The answer directly addresses the query about automatic renewal provisions, providing a clear and complete response regarding the terms of renewal as expected.",
+          "judge_prompt_run_id": 126
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides accurate and general information about automatic renewal provisions in contracts, which aligns with established legal knowledge. Since there are no cited chunks, the evaluation is based on the factual accuracy of the claims made, which are correct.",
+          "relevance_reasoning": "The answer directly addresses the query about automatic renewal provisions by explaining what they are and their common applications in contracts. It fully answers the question without any omissions.",
+          "judge_prompt_run_id": 127
+        }
+      }
+    },
+    {
+      "query_id": "q13",
+      "query": "What is the governing law of this contract?",
+      "contract_id": 1,
+      "expected_clause_type": "governing_law",
+      "category": "contract_scoped",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The claim that the governing law of the contract is to be construed according to the laws of the State of Illinois is directly supported by the cited chunk 6.9, which explicitly states the same.",
+          "relevance_reasoning": "The answer directly addresses the query regarding the governing law of the contract, providing a clear and complete response that aligns with the expected clause type.",
+          "judge_prompt_run_id": 128
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer provides accurate and general information about governing law in contracts, which aligns with established legal principles. Since there are no specific chunks cited, the answer is evaluated based on general legal knowledge, which is correct.",
+          "relevance_reasoning": "The answer directly addresses the query about the governing law of a contract by explaining how it is typically specified and what to look for in the contract, thus fully answering the question.",
+          "judge_prompt_run_id": 129
+        }
+      }
+    },
+    {
+      "query_id": "q14",
+      "query": "What is the termination provision of this contract?",
+      "contract_id": 1,
+      "expected_clause_type": "termination",
+      "category": "contract_scoped",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "Every claim in the answer is directly supported by the cited chunks, accurately reflecting the termination provisions outlined in the contract. The details regarding the conditions for termination and the notice period are consistent with the text provided.",
+          "relevance_reasoning": "The answer directly addresses the query about the termination provision of the contract, providing a comprehensive overview of the relevant clauses and conditions. It fully meets the expectations for the expected clause type.",
+          "judge_prompt_run_id": 130
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 4,
+          "faithfulness_reasoning": "The answer does not contain any unsupported claims, as it provides general information about termination provisions that is accurate and aligns with common legal knowledge. Since there are no specific citations, the score reflects the general accuracy of the information provided.",
+          "relevance_reasoning": "The answer addresses the query by explaining what a termination provision typically includes, but it does not directly answer the specific question about the termination provision of the contract in question, hence the minor omission.",
+          "judge_prompt_run_id": 131
+        }
+      }
+    },
+    {
+      "query_id": "q15",
+      "query": "Does this agreement specify a warranty period for the goods?",
+      "contract_id": 1,
+      "expected_clause_type": null,
+      "category": "absence",
+      "modes": {
+        "rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer accurately reflects the information provided in the cited chunks, specifically stating that the warranty period is twenty-four months after delivery, which is directly supported by the text in chunk [1].",
+          "relevance_reasoning": "The answer directly addresses the query about whether the agreement specifies a warranty period for the goods, providing a clear and complete response.",
+          "judge_prompt_run_id": 132
+        },
+        "no_rag": {
+          "faithfulness": 5,
+          "relevance": 5,
+          "faithfulness_reasoning": "The answer does not make any unsupported claims and accurately reflects the lack of specific information available, as it acknowledges the need to review the document for details about the warranty period.",
+          "relevance_reasoning": "The answer directly addresses the query by stating that it cannot determine the warranty period without reviewing the specific document, which is relevant to the question asked.",
+          "judge_prompt_run_id": 133
+        }
+      }
+    }
+  ],
+  "summary": {
+    "by_mode": {
+      "rag": {
+        "mean_faithfulness": 5.0,
+        "mean_relevance": 5.0,
+        "n": 15
+      },
+      "no_rag": {
+        "mean_faithfulness": 4.733,
+        "mean_relevance": 4.933,
+        "n": 15
+      }
+    },
+    "by_category": {
+      "direct_lookup": {
+        "rag": {
+          "mean_faithfulness": 5.0,
+          "mean_relevance": 5.0,
+          "n": 8
+        },
+        "no_rag": {
+          "mean_faithfulness": 4.75,
+          "mean_relevance": 5.0,
+          "n": 8
+        }
+      },
+      "interpretive": {
+        "rag": {
+          "mean_faithfulness": 5.0,
+          "mean_relevance": 5.0,
+          "n": 4
+        },
+        "no_rag": {
+          "mean_faithfulness": 4.5,
+          "mean_relevance": 5.0,
+          "n": 4
+        }
+      },
+      "contract_scoped": {
+        "rag": {
+          "mean_faithfulness": 5.0,
+          "mean_relevance": 5.0,
+          "n": 2
+        },
+        "no_rag": {
+          "mean_faithfulness": 5.0,
+          "mean_relevance": 4.5,
+          "n": 2
+        }
+      },
+      "absence": {
+        "rag": {
+          "mean_faithfulness": 5.0,
+          "mean_relevance": 5.0,
+          "n": 1
+        },
+        "no_rag": {
+          "mean_faithfulness": 5.0,
+          "mean_relevance": 5.0,
+          "n": 1
+        }
+      }
+    }
+  }
+}

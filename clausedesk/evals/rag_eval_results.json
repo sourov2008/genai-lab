@@ -1,9 +1,9 @@
 {
-  "run_id": "2026-12-21T22:27:47.250112+00:00",
+  "run_id": "2026-12-21T23:29:24.859940+00:00",
   "golden_set_version": "1.0",
   "user_id": 2,
   "k": 5,
-  "total_queries": 2,
+  "total_queries": 15,
   "results": [
     {
       "query_id": "q01",
@@ -53,23 +53,23 @@
             }
           ],
           "rag_enabled": true,
-          "prompt_run_id": 66,
-          "total_latency_ms": 6123,
-          "llm_latency_ms": 2553,
+          "prompt_run_id": 74,
+          "total_latency_ms": 4797,
+          "llm_latency_ms": 1845,
           "cost_usd": 0.00026985,
           "input_tokens": 1631,
           "output_tokens": 42
         },
         "no_rag": {
-          "answer": "Governing law refers to the set of legal principles and rules that will be used to interpret and enforce a contract or agreement. It determines which jurisdiction's laws will apply in the event of a dispute. Typically, parties to a contract will specify the governing law in the agreement itself, allowing them to choose a legal framework that they believe is most favorable or relevant to their situation. This can be particularly important in international contracts, where parties may be from different countries with different legal systems.",
+          "answer": "Governing law refers to the set of legal principles and rules that will be used to interpret and enforce a contract or agreement. It specifies which jurisdiction's laws will apply in the event of a dispute or legal issue arising from the contract. The governing law is typically outlined in the contract itself and can influence how the terms are understood and enforced, as well as the rights and obligations of the parties involved.",
           "citations": [],
           "rag_enabled": false,
-          "prompt_run_id": 67,
-          "total_latency_ms": 3344,
-          "llm_latency_ms": 3311,
-          "cost_usd": 6.69e-05,
+          "prompt_run_id": 75,
+          "total_latency_ms": 2233,
+          "llm_latency_ms": 2207,
+          "cost_usd": 5.7300000000000004e-05,
           "input_tokens": 58,
-          "output_tokens": 97
+          "output_tokens": 81
         }
       }
     },
@@ -81,7 +81,7 @@
       "category": "direct_lookup",
       "modes": {
         "rag": {
-          "answer": "The payment terms include the following:\n\n1. All amounts due must be paid as specified in the Agreement or upon receipt of an invoice if no time is specified. Payments must be made via wire transfer or electronic debit, and the payer must maintain sufficient balance in their operating account to meet payment requirements [1].\n\n2. If any royalties or other amounts owed are not paid in full by the due date, interest will be charged at a rate of 1.5% per month on the overdue amount until paid in full. Unpaid interest will compound annually. Additionally, a late fee will be charged for payments more than 30 days past due: $100 for the first occurrence, $200 for the second, and $300 for the third and subsequent occurrences [1][2].\n\n3. For dishonored payments (e.g., failed wire transfers or returned checks), a fee of $100 will be charged per occurrence, which can be added to the next payment due [2].\n\n4. All payments required under the Agreement are exclusive of taxes, which shall be the responsibility of the party obligated to make the payment [5].\n\n5. Payments not made by the due date will bear interest at the lower of 1% per month or the maximum rate permitted by law [5].\n\nThese terms outline the obligations and consequences related to payments under the Agreement.",
+          "answer": "The payment terms include the following:\n\n1. All amounts due must be paid as specified in the Agreement or upon receipt of an invoice if no time is specified. Payments must be made via wire transfer or electronic debit, and the payer must maintain sufficient balance in their operating account to meet payment requirements [1].\n\n2. If any royalties or other amounts owed are not paid in full by the due date, interest will be charged at a rate of 1.5% per month (or the maximum rate permitted by law, if less) from the due date until paid in full. Unpaid interest will compound annually. Additionally, a late fee will be charged for payments more than 30 days past due: $100 for the first occurrence, $200 for the second, and $300 for the third and subsequent occurrences [1][2].\n\n3. For dishonored payments (e.g., failed wire transfers or returned checks), a fee of $100 will be charged per occurrence, which can be added to the next payment due [2].\n\n4. All payments required under the Agreement are exclusive of taxes, which shall be the responsibility of the party obligated to make the payment [5]. \n\n5. Payments not made by the due date will bear interest at the lower of 1% per month or the maximum rate permitted by law [5]. \n\nThese terms outline the obligations and consequences related to payment under the Agreement.",
           "citations": [
             {
               "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1 (#31)",
@@ -112,23 +112,763 @@
             }
           ],
           "rag_enabled": true,
-          "prompt_run_id": 68,
-          "total_latency_ms": 5683,
-          "llm_latency_ms": 4836,
-          "cost_usd": 0.00048420000000000006,
+          "prompt_run_id": 76,
+          "total_latency_ms": 5273,
+          "llm_latency_ms": 4631,
+          "cost_usd": 0.0004926,
           "input_tokens": 2148,
-          "output_tokens": 270
+          "output_tokens": 284
         },
         "no_rag": {
-          "answer": "Payment terms refer to the conditions under which a seller will complete a sale. They typically include details such as the payment amount, payment method, due date, and any penalties for late payment. Common payment terms might specify whether payment is due upon receipt, within a certain number of days (like net 30 or net 60), or if there are discounts for early payment. If you have a specific contract or agreement in mind, the payment terms would be outlined in that document.",
+          "answer": "Payment terms refer to the conditions under which a seller will complete a sale. They typically include details such as the payment amount, the due date, acceptable payment methods, any discounts for early payment, penalties for late payment, and any other relevant conditions. Common payment terms include \"Net 30,\" which means payment is due within 30 days of the invoice date, or \"2/10 Net 30,\" which offers a 2% discount if payment is made within 10 days. If you have a specific contract or context in mind, I can provide more tailored information.",
           "citations": [],
           "rag_enabled": false,
-          "prompt_run_id": 69,
-          "total_latency_ms": 2478,
-          "llm_latency_ms": 2446,
-          "cost_usd": 6.63e-05,
+          "prompt_run_id": 77,
+          "total_latency_ms": 2117,
+          "llm_latency_ms": 2076,
+          "cost_usd": 7.829999999999999e-05,
           "input_tokens": 58,
-          "output_tokens": 96
+          "output_tokens": 116
+        }
+      }
+    },
+    {
+      "query_id": "q03",
+      "query": "What is the termination provision?",
+      "contract_id": null,
+      "expected_clause_type": "termination",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "The termination provisions include:\n\n1. **Termination for Material Breach**: Either Party may terminate the Agreement if the other Party commits a material breach that is not cured within a specified Cure Period after written notice. The Cure Period is different for payment obligations and other breaches. Termination becomes effective at the end of the Cure Period unless the breach is cured or a reasonable plan to cure is accepted by the Non-Breaching Party [1].\n\n2. **Termination for Safety Concerns**: Either Party can terminate the Agreement upon written notice if Serious Adverse Events related to the Licensed Product indicate that it is unsafe for human use [5].\n\n3. **Termination for Bankruptcy**: Either Party may terminate the Agreement upon written notice if the other Party makes a general assignment for the benefit of creditors, files for bankruptcy, or similar actions, and such proceedings remain un-dismissed or un-stayed for a specified period [5].\n\n4. **Immediate Termination**: Either Party may terminate the Agreement immediately by written notice if the other Party ceases to carry on business, goes into liquidation, is unable to pay debts, or breaches the Agreement and fails to remedy the breach within 30 days of notice [3]. \n\nThese provisions outline the circumstances under which the Agreement can be terminated by either Party.",
+          "citations": [
+            {
+              "source": "CytodynInc_20200109_10-Q_EX-10.5_11941634_EX-10.5_License Agreement (#40)",
+              "contract_id": 40,
+              "chunk_id": 1455,
+              "chunk_index": 91,
+              "char_start": 117440,
+              "char_end": 119719,
+              "similarity": 0.5977157444333787
+            },
+            {
+              "source": "CytodynInc_20200109_10-Q_EX-10.5_11941634_EX-10.5_License Agreement (#40)",
+              "contract_id": 40,
+              "chunk_id": 1456,
+              "chunk_index": 92,
+              "char_start": 119324,
+              "char_end": 121311,
+              "similarity": 0.5535545132813892
+            },
+            {
+              "source": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement (#35)",
+              "contract_id": 35,
+              "chunk_id": 1185,
+              "chunk_index": 18,
+              "char_start": 28431,
+              "char_end": 30880,
+              "similarity": 0.5794162115143482
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 78,
+          "total_latency_ms": 4729,
+          "llm_latency_ms": 4245,
+          "cost_usd": 0.0004726499999999999,
+          "input_tokens": 2111,
+          "output_tokens": 260
+        },
+        "no_rag": {
+          "answer": "A termination provision is a clause in a contract that outlines the conditions under which the parties can terminate the agreement before its natural expiration. This provision typically specifies the reasons for termination, such as breach of contract, failure to perform obligations, or mutual consent. It may also detail the notice period required for termination and any obligations that remain after termination, such as confidentiality or payment of outstanding amounts. The purpose of a termination provision is to provide clarity and protect the interests of both parties in the event that the contract needs to be ended prematurely.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 79,
+          "total_latency_ms": 2253,
+          "llm_latency_ms": 2215,
+          "cost_usd": 7.23e-05,
+          "input_tokens": 58,
+          "output_tokens": 106
+        }
+      }
+    },
+    {
+      "query_id": "q04",
+      "query": "What is the limitation of liability?",
+      "contract_id": null,
+      "expected_clause_type": "liability_cap",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "The limitation of liability states that a Party that breaches the Agreement will only be liable to the other Party for direct damages arising from the breach. Each Party waives any right to recover consequential, incidental, indirect, exemplary, punitive, or any other types of indirect damages from the other Party for a breach of this Agreement. However, this limitation does not apply to certain situations, including the defense and indemnification of an Indemnified Claim, infringement of intellectual property, unauthorized disclosure of Confidential Information, payment obligations under the Agreement, or intentional misconduct in violation of Applicable Laws [1][2].",
+          "citations": [
+            {
+              "source": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement (#17)",
+              "contract_id": 17,
+              "chunk_id": 567,
+              "chunk_index": 19,
+              "char_start": 24321,
+              "char_end": 26983,
+              "similarity": 0.4790103506246408
+            },
+            {
+              "source": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement (#17)",
+              "contract_id": 17,
+              "chunk_id": 568,
+              "chunk_index": 20,
+              "char_start": 26600,
+              "char_end": 28780,
+              "similarity": 0.4543277541596775
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 80,
+          "total_latency_ms": 3785,
+          "llm_latency_ms": 2800,
+          "cost_usd": 0.00041595,
+          "input_tokens": 2301,
+          "output_tokens": 118
+        },
+        "no_rag": {
+          "answer": "Limitation of liability refers to a contractual provision that restricts the amount of damages one party can recover from another in the event of a breach of contract or other legal claims. This clause is often included in contracts to protect parties from excessive financial exposure. \n\nTypically, it may limit liability to a specific monetary amount, such as the total fees paid under the contract, or it may exclude certain types of damages, such as consequential or punitive damages. The purpose of this limitation is to provide a degree of certainty and predictability in business transactions, allowing parties to manage their risks more effectively. However, the enforceability of limitation of liability clauses can vary based on jurisdiction and the specific circumstances of the case.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 81,
+          "total_latency_ms": 2485,
+          "llm_latency_ms": 2456,
+          "cost_usd": 9.285e-05,
+          "input_tokens": 59,
+          "output_tokens": 140
+        }
+      }
+    },
+    {
+      "query_id": "q05",
+      "query": "What confidentiality obligations are specified?",
+      "contract_id": null,
+      "expected_clause_type": "confidentiality",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "The confidentiality obligations specified include the following:\n\n1. Each party agrees to maintain the confidentiality of the other party's Confidential Information and not disclose it to any third parties without prior written consent, except to employees, subcontractors, consultants, representatives, and agents who need to know for the purposes of the Agreement [1][2][3].\n\n2. The Recipient must exercise the same degree of care to protect the Confidential Information as it uses for its own confidential information, and at least a reasonable degree of care [1][2].\n\n3. Upon request, the Recipient must return or destroy any documents containing Confidential Information and must not continue to use such information [1][3].\n\n4. The confidentiality obligations do not apply if the Recipient is required to disclose information by law or if the information is already public, known to the Recipient prior to disclosure, independently developed, or received from a third party without confidentiality obligations [1][2].\n\n5. The confidentiality obligations survive termination of the Agreement for a specified period [2]. \n\n6. The Receiving Party must ensure that any employees or contractors who receive Confidential Information are bound by similar confidentiality obligations [5].",
+          "citations": [
+            {
+              "source": "ChinaRealEstateInformationCorp_20090929_F-1_EX-10.32_4771615_EX-10.32_Content License Agreement (#28)",
+              "contract_id": 28,
+              "chunk_id": 979,
+              "chunk_index": 23,
+              "char_start": 31111,
+              "char_end": 33526,
+              "similarity": 0.5933564923205707
+            },
+            {
+              "source": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement (#43)",
+              "contract_id": 43,
+              "chunk_id": 1588,
+              "chunk_index": 17,
+              "char_start": 25274,
+              "char_end": 27642,
+              "similarity": 0.5856072322050194
+            },
+            {
+              "source": "ON2TECHNOLOGIES,INC_11_17_2006-EX-10.3-SUPPORT AND MAINTENANCE AGREEMENT (#23)",
+              "contract_id": 23,
+              "chunk_id": 806,
+              "chunk_index": 8,
+              "char_start": 11925,
+              "char_end": 13334,
+              "similarity": 0.5788103098300749
+            },
+            {
+              "source": "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual Property Agreement (#15)",
+              "contract_id": 15,
+              "chunk_id": 520,
+              "chunk_index": 20,
+              "char_start": 32559,
+              "char_end": 34527,
+              "similarity": 0.5519592954352412
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 82,
+          "total_latency_ms": 3847,
+          "llm_latency_ms": 3469,
+          "cost_usd": 0.00045239999999999994,
+          "input_tokens": 2104,
+          "output_tokens": 228
+        },
+        "no_rag": {
+          "answer": "Confidentiality obligations typically require parties to keep certain information private and not disclose it to unauthorized individuals or entities. These obligations often include:\n\n1. **Definition of Confidential Information**: Clearly outlining what constitutes confidential information, which may include trade secrets, business plans, financial data, and personal information.\n\n2. **Permitted Disclosures**: Specifying circumstances under which confidential information may be disclosed, such as to employees, contractors, or legal representatives who need to know the information for legitimate purposes.\n\n3. **Duration of Confidentiality**: Stating how long the confidentiality obligations last, which may extend beyond the termination of the contract.\n\n4. **Obligations to Protect Information**: Requiring parties to take reasonable measures to protect the confidentiality of the information, such as implementing security protocols.\n\n5. **Consequences of Breach**: Outlining the repercussions for violating confidentiality obligations, which may include legal action or financial penalties.\n\n6. **Return or Destruction of Information**: Specifying what should happen to confidential information upon termination of the agreement, often requiring the return or destruction of such information.\n\nThese elements can vary depending on the specific contract and the nature of the information involved.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 83,
+          "total_latency_ms": 3666,
+          "llm_latency_ms": 3634,
+          "cost_usd": 0.00015209999999999998,
+          "input_tokens": 58,
+          "output_tokens": 239
+        }
+      }
+    },
+    {
+      "query_id": "q06",
+      "query": "Who owns the intellectual property?",
+      "contract_id": null,
+      "expected_clause_type": "ip_ownership",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "The ownership of intellectual property varies based on the context provided in the contracts. \n\n1. In the case of employees, contractors, and consultants of the Seller Entities, any intellectual property they conceive or develop during their engagement is assigned to the Seller Entity, provided they have executed a contract that includes a grant of assignment [1].\n\n2. For Valeant Property, Valeant owns or is licensed to use certain proprietary information and any improvements made by Valeant in performing its activities are deemed to be Valeant Property [2].\n\n3. In the context of Corio and Commerce One, Corio owns the results of development efforts, including intellectual property rights in developments created solely by Corio, unless those developments are supported by Commerce One, in which case Commerce One retains ownership rights [4].\n\n4. Additionally, if ownership cannot be assigned as per the law, the Seller agrees to assign all rights to the Purchaser Assignees and grants them a license to use any rights to Assigned IP that cannot be assigned [5].\n\nThus, ownership of intellectual property is determined by the specific agreements and contexts outlined in the contracts.",
+          "citations": [
+            {
+              "source": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT (#27)",
+              "contract_id": 27,
+              "chunk_id": 931,
+              "chunk_index": 68,
+              "char_start": 91783,
+              "char_end": 93684,
+              "similarity": 0.5320354188856428
+            },
+            {
+              "source": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement (#9)",
+              "contract_id": 9,
+              "chunk_id": 210,
+              "chunk_index": 77,
+              "char_start": 107258,
+              "char_end": 108422,
+              "similarity": 0.5125987526344178
+            },
+            {
+              "source": "CORIOINC_07_20_2000-EX-10.5-LICENSE AND HOSTING AGREEMENT (#32)",
+              "contract_id": 32,
+              "chunk_id": 1133,
+              "chunk_index": 24,
+              "char_start": 38546,
+              "char_end": 40653,
+              "similarity": 0.5004657230995765
+            },
+            {
+              "source": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT (#27)",
+              "contract_id": 27,
+              "chunk_id": 890,
+              "chunk_index": 27,
+              "char_start": 39506,
+              "char_end": 41517,
+              "similarity": 0.4922862994689232
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 84,
+          "total_latency_ms": 3707,
+          "llm_latency_ms": 3284,
+          "cost_usd": 0.0004146,
+          "input_tokens": 1872,
+          "output_tokens": 223
+        },
+        "no_rag": {
+          "answer": "Intellectual property (IP) ownership typically depends on the specific circumstances surrounding its creation and the agreements in place. Generally, the creator of the IP\u2014such as an inventor, author, or artist\u2014holds the rights to it. However, if the IP is created as part of employment, the employer may own the rights, depending on the employment contract. Additionally, IP can be transferred or licensed to others through agreements. Therefore, to determine ownership, one must consider the creation context, any applicable contracts, and relevant laws.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 85,
+          "total_latency_ms": 2404,
+          "llm_latency_ms": 2374,
+          "cost_usd": 7.17e-05,
+          "input_tokens": 58,
+          "output_tokens": 105
+        }
+      }
+    },
+    {
+      "query_id": "q07",
+      "query": "Does the agreement automatically renew?",
+      "contract_id": null,
+      "expected_clause_type": "renewal",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "Yes, the agreement automatically renews for one or more annual periods after the initial term unless either party gives notice of non-renewal at least one hundred eighty (180) days prior to the beginning of any renewal term [1][5].",
+          "citations": [
+            {
+              "source": "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT (#39)",
+              "contract_id": 39,
+              "chunk_id": 1347,
+              "chunk_index": 37,
+              "char_start": 58288,
+              "char_end": 60315,
+              "similarity": 0.5198484422861196
+            },
+            {
+              "source": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement (#35)",
+              "contract_id": 35,
+              "chunk_id": 1216,
+              "chunk_index": 49,
+              "char_start": 61322,
+              "char_end": 63622,
+              "similarity": 0.4512586498918916
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 86,
+          "total_latency_ms": 2163,
+          "llm_latency_ms": 1680,
+          "cost_usd": 0.00037095,
+          "input_tokens": 2277,
+          "output_tokens": 49
+        },
+        "no_rag": {
+          "answer": "Whether an agreement automatically renews depends on the specific terms outlined in the contract. Many contracts include an automatic renewal clause that specifies the conditions under which the agreement will renew after the initial term. It's important to review the contract carefully to determine if such a clause exists and what the terms are regarding notice periods or any actions required to prevent renewal. If you're unsure, consulting with a legal professional may be beneficial.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 87,
+          "total_latency_ms": 2103,
+          "llm_latency_ms": 2072,
+          "cost_usd": 5.7300000000000004e-05,
+          "input_tokens": 58,
+          "output_tokens": 81
+        }
+      }
+    },
+    {
+      "query_id": "q08",
+      "query": "What are the non-compete restrictions?",
+      "contract_id": null,
+      "expected_clause_type": "non_compete",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "The non-compete restrictions are as follows:\n\n1. During the term of the Agreement, the Franchisee may not, without prior written consent, directly or indirectly:\n   - Own, manage, engage in, be employed by, advise, make loans to, consult for, rent or lease to, or have any other interest in any business that operates a restaurant featuring pizza and related food specialties or offers similar products or services (\"Competitive Business\") [1][2].\n   - Divert or attempt to divert any business or customer to any Competitive Business [1][2].\n   - Induce any person to leave their employment with the Franchisor [1][2].\n   - Interfere with the business of the Franchisor or its franchisees [1].\n\n2. After termination, expiration, or transfer of the Agreement, for two years, the Franchisee may not directly or indirectly:\n   - Own, manage, engage in, be employed by, advise, make loans to, consult for, or have any other interest in any Competitive Business that operates within a three-mile radius of the premises of the Franchised Business or any Restaurant under construction to operate under the System [1][2][4].\n\n3. The Owners and employees must also adhere to these restrictions, and the Franchisee must obtain similar covenants from them [1][3]. \n\n4. Any attempt to circumvent these restrictions indirectly through another person or entity is prohibited [1].",
+          "citations": [
+            {
+              "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1 (#31)",
+              "contract_id": 31,
+              "chunk_id": 1099,
+              "chunk_index": 75,
+              "char_start": 134689,
+              "char_end": 136913,
+              "similarity": 0.5506585949308608
+            },
+            {
+              "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1 (#31)",
+              "contract_id": 31,
+              "chunk_id": 1098,
+              "chunk_index": 74,
+              "char_start": 132943,
+              "char_end": 134943,
+              "similarity": 0.5484924382349456
+            },
+            {
+              "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3 (#14)",
+              "contract_id": 14,
+              "chunk_id": 497,
+              "chunk_index": 1,
+              "char_start": 1717,
+              "char_end": 4043,
+              "similarity": 0.5151787254074145
+            },
+            {
+              "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement3 (#14)",
+              "contract_id": 14,
+              "chunk_id": 496,
+              "chunk_index": 0,
+              "char_start": 0,
+              "char_end": 2136,
+              "similarity": 0.5352865307372038
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 88,
+          "total_latency_ms": 5517,
+          "llm_latency_ms": 5098,
+          "cost_usd": 0.00055005,
+          "input_tokens": 2495,
+          "output_tokens": 293
+        },
+        "no_rag": {
+          "answer": "Non-compete restrictions are clauses typically found in employment contracts or business agreements that prevent an individual or entity from engaging in activities that compete with a former employer or business partner for a specified period of time and within a certain geographic area after leaving the company. These restrictions are intended to protect the employer's business interests, trade secrets, and proprietary information.\n\nKey aspects of non-compete restrictions often include:\n\n1. **Duration**: The length of time the individual is prohibited from competing, which can range from a few months to several years.\n2. **Geographic Scope**: The specific area where the individual cannot compete, which can be local, regional, or even national.\n3. **Scope of Activities**: The types of activities that are considered competitive, which may include working for a competitor, starting a similar business, or soliciting clients or employees from the former employer.\n\nThe enforceability of non-compete agreements varies by jurisdiction, with some places imposing strict limitations on their use, while others may uphold them if they are deemed reasonable in terms of duration, geographic scope, and the interests they protect.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 89,
+          "total_latency_ms": 6501,
+          "llm_latency_ms": 6463,
+          "cost_usd": 0.0001422,
+          "input_tokens": 60,
+          "output_tokens": 222
+        }
+      }
+    },
+    {
+      "query_id": "q09",
+      "query": "Which jurisdiction's laws govern the agreements?",
+      "contract_id": null,
+      "expected_clause_type": "governing_law",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "answer": "The agreements are governed by the laws of the State of Delaware, as stated in both Section 6.6 and Section 11.03, which specify that the laws of Delaware shall govern the construction, interpretation, and other matters arising out of or in connection with the agreements [1][2].",
+          "citations": [
+            {
+              "source": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT (#27)",
+              "contract_id": 27,
+              "chunk_id": 950,
+              "chunk_index": 87,
+              "char_start": 118887,
+              "char_end": 120756,
+              "similarity": 0.5754859718481874
+            },
+            {
+              "source": "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual Property Agreement (#15)",
+              "contract_id": 15,
+              "chunk_id": 533,
+              "chunk_index": 33,
+              "char_start": 47907,
+              "char_end": 50184,
+              "similarity": 0.5579358742357441
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 90,
+          "total_latency_ms": 1843,
+          "llm_latency_ms": 1395,
+          "cost_usd": 0.00028094999999999997,
+          "input_tokens": 1633,
+          "output_tokens": 60
+        },
+        "no_rag": {
+          "answer": "The governing law of an agreement is typically specified within the contract itself. It will usually include a clause that states which jurisdiction's laws will apply in interpreting the agreement and resolving any disputes. If this clause is not present, the governing law may be determined by factors such as the location of the parties, where the contract was executed, or where the contractual obligations are to be performed. If you have a specific agreement in mind, you would need to refer to that document to find the governing law clause.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 91,
+          "total_latency_ms": 2208,
+          "llm_latency_ms": 2177,
+          "cost_usd": 6.9e-05,
+          "input_tokens": 60,
+          "output_tokens": 100
+        }
+      }
+    },
+    {
+      "query_id": "q10",
+      "query": "How can the agreements be terminated early?",
+      "contract_id": null,
+      "expected_clause_type": "termination",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "answer": "The agreements can be terminated early under several conditions:\n\n1. **Mutual Termination Rights**: Either party may terminate the agreement immediately upon written notice if the other party materially breaches a material provision and fails to cure the breach within thirty (30) days, or if the other party undergoes an Insolvency Event [1].\n\n2. **Termination for Material Breach**: Either party may terminate the agreement if the other party commits a material breach and does not cure it within a specified Cure Period after receiving written notice [2].\n\n3. **Termination for Safety Concerns**: Either party can terminate the agreement upon written notice if serious adverse events related to the use of the licensed product indicate that it is unsafe for human use [2].\n\n4. **Termination for Bankruptcy**: Either party may terminate the agreement immediately if the other party ceases to carry on business, goes into liquidation, is unable to pay debts, or has a receiver appointed for bankruptcy [3].\n\n5. **Termination for Convenience**: Either party may terminate the agreement for convenience upon providing written notice [5].\n\n6. **Termination upon Change of Control**: ENERGOUS can terminate the agreement if DIALOG undergoes a Change of Control involving a competitor of ENERGOUS [1].\n\nThese conditions provide various avenues for early termination of the agreements.",
+          "citations": [
+            {
+              "source": "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT (#39)",
+              "contract_id": 39,
+              "chunk_id": 1347,
+              "chunk_index": 37,
+              "char_start": 58288,
+              "char_end": 60315,
+              "similarity": 0.5753509694698905
+            },
+            {
+              "source": "CytodynInc_20200109_10-Q_EX-10.5_11941634_EX-10.5_License Agreement (#40)",
+              "contract_id": 40,
+              "chunk_id": 1455,
+              "chunk_index": 91,
+              "char_start": 117440,
+              "char_end": 119719,
+              "similarity": 0.5620026136493455
+            },
+            {
+              "source": "SENMIAOTECHNOLOGYLTD_02_19_2019-EX-10.5-Collaboration Agreement (#35)",
+              "contract_id": 35,
+              "chunk_id": 1185,
+              "chunk_index": 18,
+              "char_start": 28431,
+              "char_end": 30880,
+              "similarity": 0.560651352698565
+            },
+            {
+              "source": "DovaPharmaceuticalsInc_20181108_10-Q_EX-10.2_11414857_EX-10.2_Promotion Agreement (#9)",
+              "contract_id": 9,
+              "chunk_id": 235,
+              "chunk_index": 102,
+              "char_start": 139795,
+              "char_end": 141730,
+              "similarity": 0.5440131269108311
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 92,
+          "total_latency_ms": 4755,
+          "llm_latency_ms": 4429,
+          "cost_usd": 0.00052695,
+          "input_tokens": 2437,
+          "output_tokens": 269
+        },
+        "no_rag": {
+          "answer": "Agreements can typically be terminated early through several methods, including:\n\n1. **Mutual Agreement**: Both parties can agree to terminate the contract before its expiration date.\n\n2. **Breach of Contract**: If one party fails to fulfill their obligations, the other party may have the right to terminate the agreement.\n\n3. **Termination Clause**: Many contracts include specific clauses that outline the conditions under which the agreement can be terminated early, such as for convenience or specific events.\n\n4. **Force Majeure**: Unforeseen circumstances that prevent the fulfillment of the contract may allow for early termination.\n\n5. **Legal Reasons**: Certain legal grounds, such as fraud or misrepresentation, can also lead to early termination.\n\n6. **Expiration of a Condition**: If a condition precedent is not met, the agreement may be terminated.\n\nIt's important to review the specific terms of the contract to understand the options available for early termination.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 93,
+          "total_latency_ms": 3005,
+          "llm_latency_ms": 2969,
+          "cost_usd": 0.000123,
+          "input_tokens": 60,
+          "output_tokens": 190
+        }
+      }
+    },
+    {
+      "query_id": "q11",
+      "query": "What kind of liability protections exist?",
+      "contract_id": null,
+      "expected_clause_type": "liability_cap",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "answer": "The liability protections that exist include:\n\n1. **Insurance Requirements**: Each Party must maintain various types of insurance, including Commercial General Liability Insurance, Automobile Liability Insurance, Workers' Compensation Liability Insurance, Employers' Liability Insurance, and Property Insurance, with specified minimum coverage limits and endorsements such as additional insured and waiver of subrogation endorsements [1][3].\n\n2. **Limitations on Liability**: Each Party disclaims all representations and warranties except those expressly stated in the Agreement. They also waive any claims for consequential, incidental, indirect, exemplary, punitive, or other types of indirect damages arising from a breach of the Agreement [2].\n\n3. **Third Party Liability**: Each Party is liable to the other for legal liability to Third Parties for claims related to death or personal injury arising from breaches of the Agreement or gross negligence by the other Party [4][5].\n\n4. **Indemnification**: The indemnified Party cannot admit liability or settle claims without the consent of the indemnifying Party, which cannot be unreasonably withheld [4][5].\n\n5. **Self-Insurance**: A Party may self-insure any required coverage if allowed by Applicable Law and if they maintain a tangible net worth exceeding $100 million USD [2].\n\nThese provisions collectively establish a framework for liability protection and risk management between the Parties.",
+          "citations": [
+            {
+              "source": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement (#17)",
+              "contract_id": 17,
+              "chunk_id": 565,
+              "chunk_index": 17,
+              "char_start": 20641,
+              "char_end": 22586,
+              "similarity": 0.5014379800846542
+            },
+            {
+              "source": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement (#17)",
+              "contract_id": 17,
+              "chunk_id": 564,
+              "chunk_index": 16,
+              "char_start": 19892,
+              "char_end": 22107,
+              "similarity": 0.456112460624999
+            },
+            {
+              "source": "ReynoldsConsumerProductsInc_20191115_S-1_EX-10.18_11896469_EX-10.18_Supply Agreement (#17)",
+              "contract_id": 17,
+              "chunk_id": 567,
+              "chunk_index": 19,
+              "char_start": 24321,
+              "char_end": 26983,
+              "similarity": 0.47570907986889943
+            },
+            {
+              "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT (#10)",
+              "contract_id": 10,
+              "chunk_id": 322,
+              "chunk_index": 61,
+              "char_start": 80895,
+              "char_end": 83085,
+              "similarity": 0.45059434825173406
+            },
+            {
+              "source": "PACIRA PHARMACEUTICALS, INC. - A_R STRATEGIC LICENSING, DISTRIBUTION AND MARKETING AGREEMENT (#10)",
+              "contract_id": 10,
+              "chunk_id": 321,
+              "chunk_index": 60,
+              "char_start": 80889,
+              "char_end": 83085,
+              "similarity": 0.43204950669371867
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 94,
+          "total_latency_ms": 5148,
+          "llm_latency_ms": 4726,
+          "cost_usd": 0.0005038499999999999,
+          "input_tokens": 2287,
+          "output_tokens": 268
+        },
+        "no_rag": {
+          "answer": "Liability protections can vary widely depending on the jurisdiction and the specific context, but some common types include:\n\n1. **Limited Liability Companies (LLCs)**: Owners (members) are typically not personally liable for the debts and liabilities of the business.\n\n2. **Corporations**: Shareholders are generally not personally liable for the corporation's debts beyond their investment in shares.\n\n3. **Professional Liability Insurance**: Professionals like doctors and lawyers can obtain insurance to protect against claims of negligence or malpractice.\n\n4. **Indemnification Clauses**: Contracts may include provisions that protect one party from liability for certain actions or decisions.\n\n5. **Waivers and Releases**: Participants in activities (like sports or events) may sign waivers that limit the liability of organizers for injuries.\n\n6. **Sovereign Immunity**: Governments and their entities may have protections against lawsuits, depending on the jurisdiction.\n\n7. **Good Samaritan Laws**: These laws protect individuals from liability when they voluntarily provide assistance in emergencies.\n\n8. **Product Liability Protections**: Manufacturers may have defenses against liability claims if they can prove the product was used improperly or was altered after sale.\n\nThese protections are designed to limit exposure to legal claims and financial losses, but the specifics can vary significantly based on local laws and the nature of the activity or business involved.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 95,
+          "total_latency_ms": 4132,
+          "llm_latency_ms": 4079,
+          "cost_usd": 0.00017085,
+          "input_tokens": 59,
+          "output_tokens": 270
+        }
+      }
+    },
+    {
+      "query_id": "q12",
+      "query": "Are there automatic renewal provisions?",
+      "contract_id": null,
+      "expected_clause_type": "renewal",
+      "category": "interpretive",
+      "modes": {
+        "rag": {
+          "answer": "Yes, there are automatic renewal provisions. The Agreement will automatically renew for one or more annual periods after the Initial Term unless either party gives notice of non-renewal at least one hundred eighty (180) days prior to the beginning of any Renewal Term [2].",
+          "citations": [
+            {
+              "source": "ENERGOUSCORP_03_16_2017-EX-10.24-STRATEGIC ALLIANCE AGREEMENT (#39)",
+              "contract_id": 39,
+              "chunk_id": 1347,
+              "chunk_index": 37,
+              "char_start": 58288,
+              "char_end": 60315,
+              "similarity": 0.49272446742765474
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 96,
+          "total_latency_ms": 2299,
+          "llm_latency_ms": 1532,
+          "cost_usd": 0.00036915,
+          "input_tokens": 2249,
+          "output_tokens": 53
+        },
+        "no_rag": {
+          "answer": "Automatic renewal provisions are clauses in contracts that allow the agreement to renew automatically after its initial term unless one party provides notice of termination. These provisions are common in various types of contracts, such as leases, subscription services, and service agreements. The specifics can vary widely depending on the contract, including the duration of the renewal period and the notice required to opt out. It's important to carefully review the contract to understand the terms related to automatic renewal.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 97,
+          "total_latency_ms": 2062,
+          "llm_latency_ms": 2037,
+          "cost_usd": 6.149999999999999e-05,
+          "input_tokens": 58,
+          "output_tokens": 88
+        }
+      }
+    },
+    {
+      "query_id": "q13",
+      "query": "What is the governing law of this contract?",
+      "contract_id": 1,
+      "expected_clause_type": "governing_law",
+      "category": "contract_scoped",
+      "modes": {
+        "rag": {
+          "answer": "The governing law of this contract is to be construed according to the laws of the State of Illinois [3].",
+          "citations": [
+            {
+              "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT (#1)",
+              "contract_id": 1,
+              "chunk_id": 33,
+              "chunk_index": 32,
+              "char_start": 37240,
+              "char_end": 39031,
+              "similarity": 0.42231132763793544
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 98,
+          "total_latency_ms": 1664,
+          "llm_latency_ms": 1286,
+          "cost_usd": 0.0003291,
+          "input_tokens": 2106,
+          "output_tokens": 22
+        },
+        "no_rag": {
+          "answer": "The governing law of a contract is typically specified within the contract itself. It indicates which jurisdiction's laws will apply in interpreting the contract and resolving any disputes that may arise. If the contract does not explicitly state the governing law, it may be determined based on factors such as the location of the parties, where the contract was executed, or where the contractual obligations are to be performed. If you have the contract in question, you should look for a section titled \"Governing Law\" or similar to find this information.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 99,
+          "total_latency_ms": 2236,
+          "llm_latency_ms": 2207,
+          "cost_usd": 7.155e-05,
+          "input_tokens": 61,
+          "output_tokens": 104
+        }
+      }
+    },
+    {
+      "query_id": "q14",
+      "query": "What is the termination provision of this contract?",
+      "contract_id": 1,
+      "expected_clause_type": "termination",
+      "category": "contract_scoped",
+      "modes": {
+        "rag": {
+          "answer": "The termination provision of this contract allows either party to terminate the Agreement upon 30 days prior written notice to the other party under certain conditions. These conditions include: (A) the Distributor's failure to make full and prompt payment to the Company of all sums due; (B) either party's default in the performance of any material terms, conditions, obligations, or liabilities set forth in the Agreement, which is not cured within a commercially reasonable time after notification; and (C) any other expressly provided reasons. Additionally, if either party becomes adjudicated insolvent, discontinues its business, has bankruptcy proceedings instituted against it, or makes an assignment for the benefit of creditors, the other party may terminate the Agreement effective immediately upon written notice [1][2].",
+          "citations": [
+            {
+              "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT (#1)",
+              "contract_id": 1,
+              "chunk_id": 21,
+              "chunk_index": 20,
+              "char_start": 23742,
+              "char_end": 25941,
+              "similarity": 0.5147781428936385
+            },
+            {
+              "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT (#1)",
+              "contract_id": 1,
+              "chunk_id": 20,
+              "chunk_index": 19,
+              "char_start": 22533,
+              "char_end": 24670,
+              "similarity": 0.5141395346233966
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 100,
+          "total_latency_ms": 3680,
+          "llm_latency_ms": 3270,
+          "cost_usd": 0.00047159999999999997,
+          "input_tokens": 2532,
+          "output_tokens": 153
+        },
+        "no_rag": {
+          "answer": "I'm unable to provide specific details about the termination provision of a contract without seeing the actual document. Generally, termination provisions outline the conditions under which either party can terminate the contract, including notice periods, reasons for termination, and any obligations that must be fulfilled upon termination. If you have access to the contract, you can look for a section typically titled \"Termination\" or \"Termination Clause\" to find this information.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 101,
+          "total_latency_ms": 1856,
+          "llm_latency_ms": 1818,
+          "cost_usd": 5.8349999999999995e-05,
+          "input_tokens": 61,
+          "output_tokens": 82
+        }
+      }
+    },
+    {
+      "query_id": "q15",
+      "query": "Does this agreement specify a warranty period for the goods?",
+      "contract_id": 1,
+      "expected_clause_type": null,
+      "category": "absence",
+      "modes": {
+        "rag": {
+          "answer": "Yes, the agreement specifies a warranty period for the goods. The Company warrants that the Products sold shall be free from defects in design, materials, and workmanship for a period of twenty-four (24) months after delivery to the Distributor's end-user [1][2].",
+          "citations": [
+            {
+              "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT (#1)",
+              "contract_id": 1,
+              "chunk_id": 17,
+              "chunk_index": 16,
+              "char_start": 18154,
+              "char_end": 19368,
+              "similarity": 0.5668660796937997
+            },
+            {
+              "source": "LIMEENERGYCO_09_09_1999-EX-10-DISTRIBUTOR AGREEMENT (#1)",
+              "contract_id": 1,
+              "chunk_id": 18,
+              "chunk_index": 17,
+              "char_start": 19368,
+              "char_end": 21195,
+              "similarity": 0.5475667029441966
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 102,
+          "total_latency_ms": 2421,
+          "llm_latency_ms": 1775,
+          "cost_usd": 0.00033929999999999995,
+          "input_tokens": 2046,
+          "output_tokens": 54
+        },
+        "no_rag": {
+          "answer": "I cannot determine if the agreement specifies a warranty period for the goods without reviewing the specific document. Typically, warranty periods are outlined in the terms and conditions of a contract, so you would need to check the relevant section of the agreement for that information.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 103,
+          "total_latency_ms": 1539,
+          "llm_latency_ms": 1505,
+          "cost_usd": 3.945e-05,
+          "input_tokens": 63,
+          "output_tokens": 50
         }
       }
     }
