@@ -1,0 +1,136 @@
+{
+  "run_id": "2026-12-21T22:27:47.250112+00:00",
+  "golden_set_version": "1.0",
+  "user_id": 2,
+  "k": 5,
+  "total_queries": 2,
+  "results": [
+    {
+      "query_id": "q01",
+      "query": "What is the governing law?",
+      "contract_id": null,
+      "expected_clause_type": "governing_law",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "The governing law for the first agreement is the laws of the State of New York [1][2]. For the second agreement, the governing law is the laws of the State of Delaware [3][5].",
+          "citations": [
+            {
+              "source": "CUROGROUPHOLDINGSCORP_05_04_2020-EX-10.3-SERVICING AGREEMENT (#49)",
+              "contract_id": 49,
+              "chunk_id": 1719,
+              "chunk_index": 19,
+              "char_start": 28552,
+              "char_end": 29108,
+              "similarity": 0.5592257353020477
+            },
+            {
+              "source": "CHERRYHILLMORTGAGEINVESTMENTCORP_09_26_2013-EX-10.1-Strategic Alliance Agreement (#45)",
+              "contract_id": 45,
+              "chunk_id": 1641,
+              "chunk_index": 15,
+              "char_start": 23881,
+              "char_end": 24086,
+              "similarity": 0.507128178291473
+            },
+            {
+              "source": "ZEBRATECHNOLOGIESCORP_04_16_2014-EX-10.1-INTELLECTUAL PROPERTY AGREEMENT (#27)",
+              "contract_id": 27,
+              "chunk_id": 950,
+              "chunk_index": 87,
+              "char_start": 118887,
+              "char_end": 120756,
+              "similarity": 0.48946430731431445
+            },
+            {
+              "source": "CerenceInc_20191002_8-K_EX-10.4_11827494_EX-10.4_Intellectual Property Agreement (#15)",
+              "contract_id": 15,
+              "chunk_id": 533,
+              "chunk_index": 33,
+              "char_start": 47907,
+              "char_end": 50184,
+              "similarity": 0.4490554577289655
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 66,
+          "total_latency_ms": 6123,
+          "llm_latency_ms": 2553,
+          "cost_usd": 0.00026985,
+          "input_tokens": 1631,
+          "output_tokens": 42
+        },
+        "no_rag": {
+          "answer": "Governing law refers to the set of legal principles and rules that will be used to interpret and enforce a contract or agreement. It determines which jurisdiction's laws will apply in the event of a dispute. Typically, parties to a contract will specify the governing law in the agreement itself, allowing them to choose a legal framework that they believe is most favorable or relevant to their situation. This can be particularly important in international contracts, where parties may be from different countries with different legal systems.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 67,
+          "total_latency_ms": 3344,
+          "llm_latency_ms": 3311,
+          "cost_usd": 6.69e-05,
+          "input_tokens": 58,
+          "output_tokens": 97
+        }
+      }
+    },
+    {
+      "query_id": "q02",
+      "query": "What are the payment terms?",
+      "contract_id": null,
+      "expected_clause_type": "payment_terms",
+      "category": "direct_lookup",
+      "modes": {
+        "rag": {
+          "answer": "The payment terms include the following:\n\n1. All amounts due must be paid as specified in the Agreement or upon receipt of an invoice if no time is specified. Payments must be made via wire transfer or electronic debit, and the payer must maintain sufficient balance in their operating account to meet payment requirements [1].\n\n2. If any royalties or other amounts owed are not paid in full by the due date, interest will be charged at a rate of 1.5% per month on the overdue amount until paid in full. Unpaid interest will compound annually. Additionally, a late fee will be charged for payments more than 30 days past due: $100 for the first occurrence, $200 for the second, and $300 for the third and subsequent occurrences [1][2].\n\n3. For dishonored payments (e.g., failed wire transfers or returned checks), a fee of $100 will be charged per occurrence, which can be added to the next payment due [2].\n\n4. All payments required under the Agreement are exclusive of taxes, which shall be the responsibility of the party obligated to make the payment [5].\n\n5. Payments not made by the due date will bear interest at the lower of 1% per month or the maximum rate permitted by law [5].\n\nThese terms outline the obligations and consequences related to payments under the Agreement.",
+          "citations": [
+            {
+              "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1 (#31)",
+              "contract_id": 31,
+              "chunk_id": 1035,
+              "chunk_index": 11,
+              "char_start": 19020,
+              "char_end": 21058,
+              "similarity": 0.5389367725744486
+            },
+            {
+              "source": "PfHospitalityGroupInc_20150923_10-12G_EX-10.1_9266710_EX-10.1_Franchise Agreement1 (#31)",
+              "contract_id": 31,
+              "chunk_id": 1036,
+              "chunk_index": 12,
+              "char_start": 20615,
+              "char_end": 22816,
+              "similarity": 0.5369026066530972
+            },
+            {
+              "source": "ImpresseCorp_20000322_S-1A_EX-10.11_5199234_EX-10.11_Co-Branding Agreement (#43)",
+              "contract_id": 43,
+              "chunk_id": 1581,
+              "chunk_index": 10,
+              "char_start": 16286,
+              "char_end": 18692,
+              "similarity": 0.5154152724125111
+            }
+          ],
+          "rag_enabled": true,
+          "prompt_run_id": 68,
+          "total_latency_ms": 5683,
+          "llm_latency_ms": 4836,
+          "cost_usd": 0.00048420000000000006,
+          "input_tokens": 2148,
+          "output_tokens": 270
+        },
+        "no_rag": {
+          "answer": "Payment terms refer to the conditions under which a seller will complete a sale. They typically include details such as the payment amount, payment method, due date, and any penalties for late payment. Common payment terms might specify whether payment is due upon receipt, within a certain number of days (like net 30 or net 60), or if there are discounts for early payment. If you have a specific contract or agreement in mind, the payment terms would be outlined in that document.",
+          "citations": [],
+          "rag_enabled": false,
+          "prompt_run_id": 69,
+          "total_latency_ms": 2478,
+          "llm_latency_ms": 2446,
+          "cost_usd": 6.63e-05,
+          "input_tokens": 58,
+          "output_tokens": 96
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+# W23 RAG Eval Golden Set
+# 15 queries curated from W23D1 clause type distribution.
+# user_id: 2 (seed@clausedesk.local owns contracts 1-50)
+# Categories:
+#   - direct_lookup: one per clause type, corpus-wide
+#   - interpretive: paraphrased queries
+#   - contract_scoped: single-contract query (contract 1 = known Illinois)
+#   - absence: negative test (no clause type matches)
+
+version: "1.0"
+user_id: 2
+
+queries:
+  # --- Direct lookup (8 queries, corpus-wide, one per clause type) ---
+  - id: q01
+    query: "What is the governing law?"
+    contract_id: null
+    expected_clause_type: governing_law
+    category: direct_lookup
+
+  - id: q02
+    query: "What are the payment terms?"
+    contract_id: null
+    expected_clause_type: payment_terms
+    category: direct_lookup
+
+  - id: q03
+    query: "What is the termination provision?"
+    contract_id: null
+    expected_clause_type: termination
+    category: direct_lookup
+
+  - id: q04
+    query: "What is the limitation of liability?"
+    contract_id: null
+    expected_clause_type: liability_cap
+    category: direct_lookup
+
+  - id: q05
+    query: "What confidentiality obligations are specified?"
+    contract_id: null
+    expected_clause_type: confidentiality
+    category: direct_lookup
+
+  - id: q06
+    query: "Who owns the intellectual property?"
+    contract_id: null
+    expected_clause_type: ip_ownership
+    category: direct_lookup
+
+  - id: q07
+    query: "Does the agreement automatically renew?"
+    contract_id: null
+    expected_clause_type: renewal
+    category: direct_lookup
+
+  - id: q08
+    query: "What are the non-compete restrictions?"
+    contract_id: null
+    expected_clause_type: non_compete
+    category: direct_lookup
+
+  # --- Interpretive (4 queries, corpus-wide) ---
+  - id: q09
+    query: "Which jurisdiction's laws govern the agreements?"
+    contract_id: null
+    expected_clause_type: governing_law
+    category: interpretive
+
+  - id: q10
+    query: "How can the agreements be terminated early?"
+    contract_id: null
+    expected_clause_type: termination
+    category: interpretive
+
+  - id: q11
+    query: "What kind of liability protections exist?"
+    contract_id: null
+    expected_clause_type: liability_cap
+    category: interpretive
+
+  - id: q12
+    query: "Are there automatic renewal provisions?"
+    contract_id: null
+    expected_clause_type: renewal
+    category: interpretive
+
+  # --- Contract-scoped (2 queries on contract 1 = LIMEENERGYCO, known Illinois) ---
+  - id: q13
+    query: "What is the governing law of this contract?"
+    contract_id: 1
+    expected_clause_type: governing_law
+    category: contract_scoped
+
+  - id: q14
+    query: "What is the termination provision of this contract?"
+    contract_id: 1
+    expected_clause_type: termination
+    category: contract_scoped
+
+  # --- Absence (1 query, contract 1, expect no warranty-period clause) ---
+  - id: q15
+    query: "Does this agreement specify a warranty period for the goods?"
+    contract_id: 1
+    expected_clause_type: null
+    category: absence
