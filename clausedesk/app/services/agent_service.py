@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 
 from langfuse import Langfuse
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -14,8 +15,8 @@ except ImportError:
     from langfuse import observe
 
 from app.core.config import get_settings
-from app.llm.base import LLMProvider, LLMRequest, Message
-from app.models import Contract
+from app.llm.base import LLMProvider, LLMRequest, LLMResponse, Message
+from app.models import Contract, PromptRun
 from app.services.agent_tools import (
     TOOL_SCHEMAS,
     flag_for_review,
@@ -25,6 +26,9 @@ from app.services.agent_tools import (
 )
 
 logger = logging.getLogger(__name__)
+
+# Agent loop PromptRun.prompt_version; not a file in prompts/.
+_AGENT_PROMPT_VERSION = "agent_v1"
 
 _SYSTEM_PROMPT = (
     "You are an autonomous legal compliance AI agent. Your job is to check "
@@ -73,6 +77,67 @@ async def _execute_tool(db: AsyncSession, name: str, args: dict) -> dict | list[
     elif name == "propose_action":
         return await propose_action(db, **args)
     return {"error": f"Unknown tool: {name}"}
+
+
+async def _persist_agent_prompt_run(
+    db: AsyncSession,
+    contract: Contract,
+    *,
+    response: LLMResponse | None,
+    latency_ms: int,
+    error: str | None = None,
+) -> PromptRun:
+    """Insert one PromptRun for an agent LLM step (success or error).
+
+    Args:
+        db: Active async database session.
+        contract: Contract being checked (id and owner).
+        response: Completion when the call succeeded.
+        latency_ms: Wall time around ``llm.complete``.
+        error: Serialized exception when the call failed.
+
+    Returns:
+        The persisted ``PromptRun`` row.
+    """
+    if response is not None:
+        prompt_run = PromptRun(
+            contract_id=contract.id,
+            user_id=contract.user_id,
+            provider=response.provider,
+            model=response.model,
+            prompt_version=_AGENT_PROMPT_VERSION,
+            raw_response=response.text,
+            parsed_json={
+                "text": response.text,
+                "tool_calls": response.tool_calls,
+            },
+            input_tokens=response.usage.input_tokens,
+            output_tokens=response.usage.output_tokens,
+            cost_usd=response.usage.cost_usd,
+            latency_ms=latency_ms,
+            request_id=response.request_id,
+            error=None,
+        )
+    else:
+        prompt_run = PromptRun(
+            contract_id=contract.id,
+            user_id=contract.user_id,
+            provider="unknown",
+            model="unknown",
+            prompt_version=_AGENT_PROMPT_VERSION,
+            raw_response=None,
+            parsed_json=None,
+            input_tokens=0,
+            output_tokens=0,
+            cost_usd=0.0,
+            latency_ms=latency_ms,
+            request_id=None,
+            error=error,
+        )
+    db.add(prompt_run)
+    await db.commit()
+    await db.refresh(prompt_run)
+    return prompt_run
 
 
 def _langfuse_client() -> Langfuse:
@@ -142,12 +207,31 @@ async def run_compliance_check(
                     ),
                 )
             )
-        response = await llm.complete(
-            LLMRequest(
-                messages=messages,
-                tools=TOOL_SCHEMAS,
-                temperature=0.0,
+        started = time.perf_counter()
+        try:
+            response = await llm.complete(
+                LLMRequest(
+                    messages=messages,
+                    tools=TOOL_SCHEMAS,
+                    temperature=0.0,
+                )
             )
+        except Exception as exc:
+            latency_ms = int((time.perf_counter() - started) * 1000)
+            await _persist_agent_prompt_run(
+                db,
+                contract,
+                response=None,
+                latency_ms=latency_ms,
+                error=f"{type(exc).__name__}: {exc}",
+            )
+            raise
+        latency_ms = int((time.perf_counter() - started) * 1000)
+        await _persist_agent_prompt_run(
+            db,
+            contract,
+            response=response,
+            latency_ms=latency_ms,
         )
         print(f"[Step {step+1}] LLM Tool Calls: {response.tool_calls}")
         print(f"[Step {step+1}] LLM Text: {response.text}")

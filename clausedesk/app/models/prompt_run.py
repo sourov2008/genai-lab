@@ -23,6 +23,12 @@ class PromptRun(Base):
     contract_id: Mapped[int | None] = mapped_column(
         ForeignKey("contracts.id"), index=True, nullable=True
     )
+    # nullable initially for W23 migration; filled on all new writes going forward
+    user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
     provider: Mapped[str] = mapped_column(String(50), nullable=False)
     model: Mapped[str] = mapped_column(String(100), nullable=False)
     prompt_version: Mapped[str | None] = mapped_column(String(100), nullable=True)

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
+import bcrypt
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jose import JWTError, jwt
-from passlib.context import CryptContext
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -15,8 +15,19 @@ from app.core.config import get_settings
 from app.db.session import get_db
 from app.models import User
 
-pwd_context = CryptContext(schemes=["bcrypt_sha256"], deprecated="auto")
 security = HTTPBearer(auto_error=False)
+
+
+def hash_password(password: str) -> str:
+    """Hash a plaintext password with bcrypt (``$2b$``).
+
+    Args:
+        password: The password to hash.
+
+    Returns:
+        The bcrypt hash string.
+    """
+    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
 
 
 def get_password_hash(password: str) -> str:
@@ -28,11 +39,14 @@ def get_password_hash(password: str) -> str:
     Returns:
         The bcrypt hash string.
     """
-    return pwd_context.hash(password)
+    return hash_password(password)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Check a plaintext password against a stored hash.
+    """Check a plaintext password against a stored bcrypt hash.
+
+    Existing passlib ``bcrypt`` ``$2b$`` hashes verify with ``checkpw``.
+    Invalid or non-bcrypt strings (e.g. seed placeholders) return False.
 
     Args:
         plain_password: Password supplied by the user.
@@ -41,7 +55,13 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     Returns:
         True if the password matches the hash.
     """
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        return bcrypt.checkpw(
+            plain_password.encode("utf-8"),
+            hashed_password.encode("utf-8"),
+        )
+    except ValueError:
+        return False
 
 
 def create_access_token(data: dict) -> str:

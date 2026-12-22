@@ -132,6 +132,7 @@ async def judge_one(
     query_meta: dict,
     mode_name: str,
     mode_data: dict,
+    user_id: int | None,
 ) -> dict:
     """Judge one query/mode pair, persist a PromptRun, and return scores.
 
@@ -142,6 +143,7 @@ async def judge_one(
         query_meta: Golden-set row (query, expected type, contract_id).
         mode_name: ``rag`` or ``no_rag`` (unused in the prompt; for callers).
         mode_data: Harness output for that mode.
+        user_id: Owner for PromptRun attribution (golden-set / harness root).
 
     Returns:
         Harness mode payload plus judge scores, or harness payload with
@@ -179,6 +181,7 @@ async def judge_one(
     score = _parse_judge_text(response.text)
     pr = PromptRun(
         contract_id=query_meta.get("contract_id"),
+        user_id=query_meta.get("user_id", user_id),
         provider=response.provider,
         model=response.model,
         prompt_version="rag_judge_v1",
@@ -220,6 +223,7 @@ async def run_judge(
     if limit is not None:
         results = results[:limit]
     print(f"Judging {len(results)} results from {source_path}")
+    source_user_id = source.get("user_id")
     settings = get_settings()
     llm = make_llm_provider(settings)
     judge_prompt = load_prompt("rag_judge_v1")
@@ -244,6 +248,7 @@ async def run_judge(
                     r,
                     mode_key,
                     r["modes"][mode_key],
+                    user_id=source_user_id,
                 )
                 r_with_scores["modes"][mode_key] = scores
             scored_results.append(r_with_scores)

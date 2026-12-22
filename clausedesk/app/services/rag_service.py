@@ -222,6 +222,7 @@ async def _persist_prompt_run(
     response: LLMResponse | None = None,
     latency_ms: int,
     contract_id: int | None,
+    user_id: int,
     prompt_version: str,
     parsed_json: dict[str, Any] | None = None,
     error: str | None = None,
@@ -250,6 +251,7 @@ async def _persist_prompt_run(
         request_id = None
     prompt_run = PromptRun(
         contract_id=contract_id,
+        user_id=user_id,
         provider=provider,
         model=model,
         prompt_version=prompt_version,
@@ -318,6 +320,7 @@ async def answer_with_rag(
             session,
             latency_ms=latency_ms,
             contract_id=contract_id,
+            user_id=user_id,
             prompt_version=RAG_PROMPT_VERSION,
             error=f"{type(exc).__name__}: {exc}",
         )
@@ -329,6 +332,7 @@ async def answer_with_rag(
         response=response,
         latency_ms=latency_ms,
         contract_id=contract_id,
+        user_id=user_id,
         prompt_version=RAG_PROMPT_VERSION,
         parsed_json={
             "answer": answer_text,
@@ -346,6 +350,7 @@ async def answer_with_rag(
 async def answer_without_rag(
     session: AsyncSession,
     query: str,
+    user_id: int,
     contract_id: int | None = None,
 ) -> RagAnswer:
     """Answer from model knowledge only; persist a PromptRun with empty citations.
@@ -353,6 +358,7 @@ async def answer_without_rag(
     Args:
         session: Open async database session.
         query: User question.
+        user_id: Owner attributed on the PromptRun.
         contract_id: Optional contract id stored on the PromptRun (may be None).
 
     Returns:
@@ -371,6 +377,7 @@ async def answer_without_rag(
             session,
             latency_ms=latency_ms,
             contract_id=contract_id,
+            user_id=user_id,
             prompt_version=NO_RAG_PROMPT_VERSION,
             error=f"{type(exc).__name__}: {exc}",
         )
@@ -381,6 +388,7 @@ async def answer_without_rag(
         response=response,
         latency_ms=latency_ms,
         contract_id=contract_id,
+        user_id=user_id,
         prompt_version=NO_RAG_PROMPT_VERSION,
         parsed_json={"answer": answer_text, "citations": []},
     )
@@ -415,4 +423,6 @@ async def answer(
     """
     if rag:
         return await answer_with_rag(session, query, user_id=user_id, k=k, contract_id=contract_id)
-    return await answer_without_rag(session, query, contract_id=contract_id)
+    return await answer_without_rag(
+        session, query, user_id=user_id, contract_id=contract_id
+    )

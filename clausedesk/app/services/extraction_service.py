@@ -84,6 +84,7 @@ async def extract_clauses_from_contract(
             latency_ms = int((time.perf_counter() - started) * 1000)
             error_run = PromptRun(
                 contract_id=contract.id,
+                user_id=contract.user_id,
                 provider=settings.llm_provider,
                 model=(
                     settings.groq_model
@@ -107,6 +108,7 @@ async def extract_clauses_from_contract(
             raise
         prompt_run = PromptRun(
             contract_id=contract.id,
+            user_id=contract.user_id,
             provider=response.provider,
             model=response.model,
             prompt_version=settings.prompt_version,

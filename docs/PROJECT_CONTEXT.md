@@ -27,9 +27,9 @@
 ---
 
 ## 3. Progress Tracker
-- **Current Status:** W22 COMPLETE (W20 n8n deferred — see §7)
-- **Last Completed Task:** W22D5 — multi-tenant security fix (user_id filter on retrieve_chunks), E2E verification, W22 wrap-up
-- **Next Task:** W23D1 — re-extract clauses on 50 CUAD + LLM error logging + Groq provider inspect (pending debt cleanup)
+- **Current Status:** W23 COMPLETE (W20 n8n deferred — see §7)
+- **Last Completed Task:** W23D5 — eval report metrics fix (harness+judge join), PromptRun.user_id migration, agent cost persist, passlib → bcrypt, W23 wrap-up
+- **Next Task:** W24 — Render final deploy (local-first verified), README polish, 8-min pitch + live demo, CV/LinkedIn
 - **CI/CD Status:** Green (RAG suite = 27 tests; confirm exact total before quoting)
 
 ---
@@ -81,20 +81,13 @@
 - **Database:** PostgreSQL with `pgvector` chosen over Chroma to keep relational and vector data in one place.
 
 ## 6. Pending Technical Debt (To-Do)
-- [ ] `app/llm/groq_provider.py` — fully implement + wire into `factory.py` (partially W16)
-- [ ] Agent LLM calls (`agent_service.py`) — cost calculated but not persisted to `PromptRun`
-- [ ] LLM error logging — 401/429 errors not saved to `PromptRun.error` yet
-- [ ] `passlib` `crypt` DeprecationWarning — plan replacement with `pwdlib`/`argon2` (W18 auth related)
-- [ ] Re-extract clauses on 50 CUAD contracts (restore W19 `clauses` + `clauses.embedding`) —
-      W21D4 wipe removed 29 synthetic clauses; W19 search endpoint + agent
-      `search_similar_clauses` return empty until extraction re-runs.
-      Do NOT do in W22; W23 eval requires this anyway. Est. ~$0.05, 5-10 min.
-- [ ] `PromptRun.user_id` column (multi-tenant cost attribution; W22D5
-      security fix covers data leak, but PromptRun rows still not attributed
-      per-user — W23 migration)
+- [ ] Groq `json_object` "Failed to validate JSON" 400 on extraction prompts
+      (documented limitation; W24 pitch note)
 - [ ] Auto-ingest hook: uploaded/extracted contracts do not auto-populate
       `contract_chunks` — production gap; currently manual
-      `scripts/ingest_chunks.py --contract-id <id>`. W24 polish or post-W24.
+      `scripts/ingest_chunks.py --contract-id <id>`. W24 polish or post-W24
+- [ ] Groq provider fully wired (verify at W24 deploy time)
+- [ ] n8n deferred (post-W24)
 
 ## 7. Deferred / Skipped (Locked Decisions)
 - **W20 n8n automation** — deferred to post-W24 (optional). Rationale: not on
@@ -139,3 +132,4 @@
   Security: `retrieve_chunks` joins Contract + filters by user_id — covers
   corpus-wide and wrong-owner vectors. Design doc:
   `clausedesk/docs/rag_query_design.md`. `git tag w22-complete` applied.
+- **W23 complete (2026-12-22):** Eval pipeline — with_retry exponential backoff + jitter (D2), 15-query golden set (8 direct_lookup, 4 interpretive, 2 contract_scoped, 1 absence) + harness (D2), LLM-as-judge rubric + full run + fine-tuning awareness (D3), report generator + CSVs + markdown report (D4), report metrics fix (harness+judge join) + PromptRun.user_id + agent cost persist + passlib→bcrypt (D5). RAG eval: faithfulness 5.00 vs no_rag 4.73 (+0.27), relevance 5.00 vs 4.93 (+0.07), n=15. Judge self-bias caveat + n=15 limitations documented in report. `git tag w23-complete` applied.
