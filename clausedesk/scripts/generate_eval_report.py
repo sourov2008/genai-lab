@@ -71,6 +71,50 @@ def percentile(sorted_vals: list[float], p: float) -> float | None:
     return sorted_vals[f]
 
 
+def merge_harness_into_scored(scored: dict, harness: dict) -> dict:
+    """Overlay judge scores onto harness mode payloads keyed by query_id.
+
+    Harness fields (latency, cost, citations) fill gaps in older scored JSON
+    that only stored judge output. Judge keys win on conflict.
+
+    Args:
+        scored: Loaded ``rag_eval_scored.json``.
+        harness: Loaded ``rag_eval_results.json``.
+
+    Returns:
+        Copy of ``scored`` with merged ``scored_results`` modes.
+    """
+    index: dict[tuple[str, str], dict] = {}
+    for row in harness.get("results", []):
+        query_id = row.get("query_id")
+        if query_id is None:
+            continue
+        for mode in ("rag", "no_rag"):
+            mode_data = row.get("modes", {}).get(mode)
+            if isinstance(mode_data, dict):
+                index[(query_id, mode)] = mode_data
+    missing = 0
+    merged_results: list[dict] = []
+    for row in scored.get("scored_results", []):
+        query_id = row.get("query_id")
+        modes: dict[str, dict] = {}
+        for mode in ("rag", "no_rag"):
+            scored_mode = row.get("modes", {}).get(mode) or {}
+            harness_mode = index.get((query_id, mode), {})
+            if not harness_mode:
+                missing += 1
+            modes[mode] = {**harness_mode, **scored_mode}
+        merged_results.append({**row, "modes": modes})
+    if missing:
+        print(
+            f"Warning: {missing} scored mode(s) had no harness match "
+            f"(query_id, mode)"
+        )
+    merged = dict(scored)
+    merged["scored_results"] = merged_results
+    return merged
+
+
 def build_per_query_rows(scored_results: list[dict]) -> list[dict]:
     """Flatten scored results into one row per query/mode.
 
@@ -497,11 +541,22 @@ def main() -> None:
     """Load scored JSON, write CSVs and the markdown eval report."""
     parser = argparse.ArgumentParser(description="Generate W23 RAG eval report")
     parser.add_argument("--source", default="evals/rag_eval_scored.json")
+    parser.add_argument(
+        "--harness",
+        default="evals/rag_eval_results.json",
+        help="Harness JSON to join for latency/cost/citations (no LLM)",
+    )
     parser.add_argument("--per-query-csv", default="evals/per_query_scores.csv")
     parser.add_argument("--summary-csv", default="evals/summary_scores.csv")
     parser.add_argument("--report-md", default="evals/rag_eval_report.md")
     args = parser.parse_args()
     scored = json.loads(Path(args.source).read_text(encoding="utf-8"))
+    harness_path = Path(args.harness)
+    if harness_path.is_file():
+        harness = json.loads(harness_path.read_text(encoding="utf-8"))
+        scored = merge_harness_into_scored(scored, harness)
+    else:
+        print(f"Warning: harness file not found: {harness_path}")
     per_query_rows = build_per_query_rows(scored["scored_results"])
     summary_rows = build_summary_rows(per_query_rows)
     deltas = find_deltas(per_query_rows)

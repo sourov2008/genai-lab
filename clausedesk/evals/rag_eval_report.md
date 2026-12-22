@@ -3,7 +3,7 @@
 **Source run:** 2026-12-21T23:35:42.820429+00:00
 **Golden set version:** 1.0
 **Judge prompt:** rag_judge_v1
-**Report generated:** 2026-12-22T10:37:07.302476+00:00
+**Report generated:** 2026-12-22T11:28:24.875044+00:00
 
 ## 1. Executive Summary
 
@@ -11,12 +11,12 @@
 |---|---|---|---|
 | Faithfulness (0-5) | 5.00 | 4.73 | +0.27 |
 | Relevance (0-5) | 5.00 | 4.93 | +0.07 |
-| total_latency p50 (ms) | — | — | — |
-| total_latency p95 (ms) | — | — | — |
-| llm_latency p50 (ms) | — | — | — |
-| llm_latency p95 (ms) | — | — | — |
-| Total cost (USD) | — | — | — |
-| Cost per query (USD) | — | — | ratio — |
+| total_latency p50 (ms) | 3785 | 2236 | +1549 |
+| total_latency p95 (ms) | 5346 | 4843 | +503 |
+| llm_latency p50 (ms) | 3270 | 2207 | +1063 |
+| llm_latency p95 (ms) | 4838 | 4794 | +44 |
+| Total cost (USD) | 0.006260 | 0.001318 | — |
+| Cost per query (USD) | 0.000417 | 0.000088 | ratio 4.7x |
 
 n=15 queries per mode.
 
@@ -70,14 +70,14 @@ _For absence category, add a note: "q15 was mislabeled — warranty exists in co
 |---|---|---|---|
 | Faithfulness (0-5) | 5.00 | 4.73 | +0.27 |
 | Relevance (0-5) | 5.00 | 4.93 | +0.07 |
-| total_latency p50 (ms) | — | — | — |
-| total_latency p95 (ms) | — | — | — |
-| llm_latency p50 (ms) | — | — | — |
-| llm_latency p95 (ms) | — | — | — |
-| Total cost (USD) | — | — | — |
-| Cost per query (USD) | — | — | ratio — |
+| total_latency p50 (ms) | 3785 | 2236 | +1549 |
+| total_latency p95 (ms) | 5346 | 4843 | +503 |
+| llm_latency p50 (ms) | 3270 | 2207 | +1063 |
+| llm_latency p95 (ms) | 4838 | 4794 | +44 |
+| Total cost (USD) | 0.006260 | 0.001318 | — |
+| Cost per query (USD) | 0.000417 | 0.000088 | ratio 4.7x |
 
-Latency percentiles are unavailable in the scored JSON (no `total_latency_ms` / `llm_latency_ms` on judge output).
+RAG total_latency > no_rag by ~1549ms — embed + retrieve overhead
 
 ## 7. Calibration Findings
 

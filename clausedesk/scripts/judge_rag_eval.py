@@ -144,13 +144,14 @@ async def judge_one(
         mode_data: Harness output for that mode.
 
     Returns:
-        Score dict, or ``skipped_error`` when the harness recorded an error.
+        Harness mode payload plus judge scores, or harness payload with
+        ``skipped_error`` when the harness recorded an error.
     """
     del mode_name
     query = query_meta["query"]
     expected_clause_type = query_meta.get("expected_clause_type") or "(none)"
     if "error" in mode_data:
-        return {"skipped_error": True, "error": mode_data["error"]}
+        return {**mode_data, "skipped_error": True}
     citations = mode_data.get("citations", [])
     chunk_ids = [c["chunk_id"] for c in citations]
     chunk_texts = await _fetch_chunk_texts(session, chunk_ids) if chunk_ids else {}
@@ -193,6 +194,7 @@ async def judge_one(
     session.add(pr)
     await session.commit()
     return {
+        **mode_data,
         "faithfulness": score.faithfulness,
         "relevance": score.relevance,
         "faithfulness_reasoning": score.faithfulness_reasoning,
