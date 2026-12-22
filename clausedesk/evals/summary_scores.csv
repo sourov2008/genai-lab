@@ -1,0 +1,3 @@
+"mode","n","mean_faithfulness","mean_relevance","total_latency_p50_ms","total_latency_p95_ms","llm_latency_p50_ms","llm_latency_p95_ms","total_cost_usd","mean_cost_usd"
+"rag","15","5","5","","","","","",""
+"no_rag","15","4.733","4.933","","","","","",""
