@@ -27,9 +27,9 @@
 ---
 
 ## 3. Progress Tracker
-- **Current Status:** W23 COMPLETE (W20 n8n deferred — see §7)
-- **Last Completed Task:** W23D5 — eval report metrics fix (harness+judge join), PromptRun.user_id migration, agent cost persist, passlib → bcrypt, W23 wrap-up
-- **Next Task:** W24 — Render final deploy (local-first verified), README polish, 8-min pitch + live demo, CV/LinkedIn
+- **Current Status:** v1.0 shipped — live on Render; extraction, RAG, eval, and operator docs current
+- **Last Completed Task:** Production wrap-up — Render deploy, register-first CUAD seed (`load_cuad.py --user-email`), README live URLs + cold-start note
+- **Next Task:** Post-v1.0 product work only (see §6) — no open in-scope v1.0 engineering debt
 - **CI/CD Status:** Green (RAG suite = 27 tests; confirm exact total before quoting)
 
 ---
@@ -80,14 +80,18 @@
 - **Agentic Loop:** Custom ReAct loop instead of LangGraph to have full control over state and evaluation.
 - **Database:** PostgreSQL with `pgvector` chosen over Chroma to keep relational and vector data in one place.
 
-## 6. Pending Technical Debt (To-Do)
-- [ ] Groq `json_object` "Failed to validate JSON" 400 on extraction prompts
-      (documented limitation; W24 pitch note)
-- [ ] Auto-ingest hook: uploaded/extracted contracts do not auto-populate
-      `contract_chunks` — production gap; currently manual
-      `scripts/ingest_chunks.py --contract-id <id>`. W24 polish or post-W24
-- [ ] Groq provider fully wired (verify at W24 deploy time)
-- [ ] n8n deferred (post-W24)
+## 6. Post-v1.0 Backlog (no open v1.0 debt)
+
+Out of v1.0 scope. Tracked for a later release, not blockers for the live service.
+
+- [ ] Cross-model judge (e.g. GPT-4o / Claude) so eval scores are not judged by the same model that answered
+- [ ] Harder golden set: true absence queries, multi-hop, cross-contract conflict
+- [ ] Hybrid search (vector + BM25) + reranker
+- [ ] Auto-ingest: new uploads/extractions populate `contract_chunks` without a manual script
+- [ ] Groq `json_object` extraction reliability (OpenAI strict `json_schema` remains primary)
+- [ ] Paid Render instance if cold start (~15s after idle) becomes a problem
+- [ ] n8n / extra automation (optional; native webhooks already exist)
+- [ ] Fine-tuning only if precision plateaus or there are >1,000 human-corrected examples
 
 ## 7. Deferred / Skipped (Locked Decisions)
 - **W20 n8n automation** — deferred to post-W24 (optional). Rationale: not on
@@ -136,3 +140,9 @@
   corpus-wide and wrong-owner vectors. Design doc:
   `clausedesk/docs/rag_query_design.md`. `git tag w22-complete` applied.
 - **W23 complete (2026-12-22):** Eval pipeline — with_retry exponential backoff + jitter (D2), 15-query golden set (8 direct_lookup, 4 interpretive, 2 contract_scoped, 1 absence) + harness (D2), LLM-as-judge rubric + full run + fine-tuning awareness (D3), report generator + CSVs + markdown report (D4), report metrics fix (harness+judge join) + PromptRun.user_id + agent cost persist + passlib→bcrypt (D5). RAG eval: faithfulness 5.00 vs no_rag 4.73 (+0.27), relevance 5.00 vs 4.93 (+0.07), n=15. Judge self-bias caveat + n=15 limitations documented in report. `git tag w23-complete` applied.
+- **v1.0 (2026-12-23):** Live at https://clausedesk-api.onrender.com
+  (`/ui`, `/docs`, `/health`). Cloud corpus: 50 CUAD contracts, 275 clauses,
+  1,739 chunks; chunk audit expected ALL CHECKS PASSED. Operators register a
+  loginable user first, then `python scripts/load_cuad.py --user-email <that-user>`
+  (no auto-created dummy owner). README documents live URLs and Render free-tier
+  cold start. Architecture/demo notes: `clausedesk/docs/pitch_deck.md`.
