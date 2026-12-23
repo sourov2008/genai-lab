@@ -16,6 +16,7 @@ ClauseDesk reads English commercial contracts, extracts a fixed set of clause ty
 - **UI:** [https://clausedesk-api.onrender.com/ui](https://clausedesk-api.onrender.com/ui)
 - **Swagger:** [https://clausedesk-api.onrender.com/docs](https://clausedesk-api.onrender.com/docs)
 - **Health:** [https://clausedesk-api.onrender.com/health](https://clausedesk-api.onrender.com/health)
+- **Cold start:** Render free tier spins down after 15 min idle; first request takes ~15s. Warm up with `/health` before a demo.
 
 ## What it does
 
