@@ -17,7 +17,7 @@ async def main() -> None:
     factory = get_session_factory()
     query = "What is the governing law?"
     async with factory() as session:
-        # user_id=2 is seed@clausedesk.local (typical owner of contract 1).
+        # user_id=2: typical local CUAD owner of contract 1 after load_cuad.
         r1 = await answer_with_rag(session, query, user_id=2, k=5, contract_id=1)
         print("=== RAG mode | contract=1 ===")
         print(f"Answer: {r1.answer[:300]}")

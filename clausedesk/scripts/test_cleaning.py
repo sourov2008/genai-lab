@@ -23,7 +23,10 @@ async def main() -> None:
         contract = result.scalar_one_or_none()
 
     if contract is None:
-        print("No contracts in the database. Seed CUAD first (python scripts/load_cuad.py).")
+        print(
+            "No contracts in the database. "
+            "Seed CUAD first (python scripts/load_cuad.py --user-email <email>)."
+        )
         return
 
     print(f"BEFORE chars: {len(contract.raw_text)}")

@@ -1,6 +1,7 @@
 # W23 RAG Eval Golden Set
 # 15 queries curated from W23D1 clause type distribution.
-# user_id: 2 (seed@clausedesk.local owns contracts 1-50)
+# user_id: 2 (local CUAD owner id when this set was written; re-bind if
+# load_cuad --user-email assigned a different user)
 # Categories:
 #   - direct_lookup: one per clause type, corpus-wide
 #   - interpretive: paraphrased queries

@@ -108,10 +108,13 @@
 - **Rebuild sequence (canonical, from clean DB):**
   1. `docker compose stop api`
   2. `alembic downgrade base` → `alembic upgrade head`
-  3. `python scripts/seed_user.py` (creates user id=1)
-  4. `python scripts/load_cuad.py` (50 unique CUAD contracts; may hit unique
+  3. Register a loginable user (`POST /auth/register` or UI `/ui/signup`).
+     Optional: `python scripts/seed_user.py` (id=1 `prod-seed@clausedesk.local`,
+     unloginable — not the CUAD owner).
+  4. `python scripts/load_cuad.py --user-email <that-user>` (50 unique CUAD
+     contracts; required flag; user must already exist. May hit unique
      constraint on `users_pkey` — if so run `python scripts/sync_db_sequences.py`
-     then re-run `load_cuad.py`)
+     then re-run `load_cuad.py --user-email <that-user>`)
   5. `python scripts/ingest_chunks.py` (chunks + embeddings)
   6. `python scripts/audit_chunks.py` → ALL CHECKS PASSED
   7. `python scripts/retrieval_smoke.py` → CUAD-only baseline ranking verified

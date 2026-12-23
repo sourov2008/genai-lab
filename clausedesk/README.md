@@ -215,8 +215,10 @@ uv venv && source .venv/bin/activate
 uv sync
 docker compose up -d db
 alembic upgrade head
-python scripts/seed_user.py
-python scripts/load_cuad.py
+# Register a real loginable user first (UI /ui/signup or POST /auth/register).
+# Then load CUAD onto that account — --user-email is required; the script
+# does not create users.
+python scripts/load_cuad.py --user-email you@example.com
 uvicorn app.main:app --reload
 ```
 
@@ -227,12 +229,12 @@ API: `http://localhost:8000` — Swagger at `/docs`, UI at `/ui`.
 Corpus is **CUAD only** (Contract Understanding Atticus Dataset, CC BY 4.0, US commercial law). 50 unique contracts, 275 extracted clauses, 1,739 chunks.
 
 ```bash
-# Initial setup
-python scripts/seed_user.py               # creates seed@clausedesk.local (demo user)
-python scripts/load_cuad.py               # 50 CUAD contracts from HuggingFace
+# Initial setup — register first (UI or POST /auth/register), then:
+python scripts/load_cuad.py --user-email you@example.com
+# Optional: python scripts/seed_user.py  # id=1 prod-seed@clausedesk.local (unloginable)
 # If unique constraint hits on users_pkey after manual ids:
 python scripts/sync_db_sequences.py
-python scripts/load_cuad.py               # re-run
+python scripts/load_cuad.py --user-email you@example.com
 
 # Extraction (W10-W12) — 8 clause types
 python scripts/extract_clauses_cuad.py    # ~$0.05, ~5-10 min

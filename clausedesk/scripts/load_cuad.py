@@ -1,27 +1,30 @@
-"""Load unique CUAD contracts and seed the local database."""
+"""Load unique CUAD contracts for an existing registered user.
+
+Example::
+
+    python scripts/load_cuad.py --user-email demo@demo.com
+"""
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
+import argparse
 import asyncio
 import json
-import urllib.request
 import logging
+import sys
+import urllib.request
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from sqlalchemy import select
 
-from app.core.config import get_settings
 from app.db.session import get_session_factory
 from app.models import Contract, User
 from app.models.contract import ContractStatus
 
 logger = logging.getLogger(__name__)
 
-_SEED_EMAIL = "seed@clausedesk.local"
-_SEED_PASSWORD_HASH = "!seed-not-loginable"
 _CUAD_JSON_URL = "https://huggingface.co/datasets/theatticusproject/cuad/resolve/main/CUAD_v1/CUAD_v1.json"
 
 
@@ -76,22 +79,33 @@ def load_unique_contracts(limit: int = 50) -> list[dict[str, str]]:
     return list(unique.values())
 
 
-async def seed_database(contracts: list[dict[str, str]]) -> None:
-    """Insert missing seed-user contracts into the database.
+async def seed_database(
+    contracts: list[dict[str, str]],
+    user_email: str,
+) -> None:
+    """Insert missing contracts for an existing user.
 
     Args:
         contracts: Unique contract dicts from `load_unique_contracts`.
+        user_email: Registered account that will own the contracts.
+
+    Raises:
+        SystemExit: If no user exists with ``user_email``.
     """
-    settings = get_settings()
     async with get_session_factory()() as session:
-        result = await session.execute(select(User).where(User.email == _SEED_EMAIL))
+        result = await session.execute(select(User).where(User.email == user_email))
         user = result.scalar_one_or_none()
         if user is None:
-            user = User(email=_SEED_EMAIL, password_hash=_SEED_PASSWORD_HASH)
-            session.add(user)
-            await session.flush()
+            print(
+                f"User not found: {user_email}. "
+                "Register first via POST /auth/register or /ui/signup.",
+                file=sys.stderr,
+            )
+            raise SystemExit(1)
 
+        print(f"Using user {user.email} (id={user.id})")
         created = 0
+        skipped = 0
         for contract in contracts:
             filename = f"{contract['name']}.txt"
             existing = await session.execute(
@@ -101,6 +115,7 @@ async def seed_database(contracts: list[dict[str, str]]) -> None:
                 )
             )
             if existing.scalar_one_or_none() is not None:
+                skipped += 1
                 continue
             session.add(
                 Contract(
@@ -113,14 +128,31 @@ async def seed_database(contracts: list[dict[str, str]]) -> None:
             created += 1
 
         await session.commit()
-        print(f"🎉 Database seeded! Created {created} new contracts.")
+        print(
+            f"🎉 Database seeded for {user.email} (id={user.id}): "
+            f"created {created}, skipped {skipped}."
+        )
+
+
+def _parse_args() -> argparse.Namespace:
+    """Parse CLI flags."""
+    parser = argparse.ArgumentParser(
+        description="Load unique CUAD contracts for an existing user.",
+    )
+    parser.add_argument(
+        "--user-email",
+        required=True,
+        help="Email of a user already registered via POST /auth/register or /ui/signup",
+    )
+    return parser.parse_args()
 
 
 async def main() -> None:
-    """Load CUAD contracts and seed the database."""
+    """Load CUAD contracts and attach them to --user-email."""
+    args = _parse_args()
     contracts = load_unique_contracts(limit=50)
     print(f"📄 Loaded {len(contracts)} unique contracts from CUAD.")
-    await seed_database(contracts)
+    await seed_database(contracts, args.user_email)
     print("✅ Seeding complete.")
 
 
