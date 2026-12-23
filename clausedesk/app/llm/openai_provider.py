@@ -10,7 +10,7 @@ import openai
 from langfuse.openai import AsyncOpenAI
 from openai import APIConnectionError, APIStatusError, APITimeoutError
 
-from app.core.config import ModelPricing
+from app.core.config import ModelPricing, Settings
 from app.llm.base import LLMProvider, LLMRequest, LLMResponse, LLMUsage
 from app.llm.errors import (
     LLMAuthError,
@@ -20,6 +20,7 @@ from app.llm.errors import (
     LLMServerError,
     LLMTimeoutError,
 )
+from app.llm.observability import langfuse_client
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +34,8 @@ class OpenAIProvider(LLMProvider):
         model: str,
         timeout_s: float = 30.0,
         pricing: ModelPricing | None = None,
+        *,
+        settings: Settings | None = None,
     ) -> None:
         """Create an OpenAI client for a single model.
 
@@ -41,14 +44,15 @@ class OpenAIProvider(LLMProvider):
             model: Model id (for example `gpt-4o-mini`).
             timeout_s: Per-request timeout in seconds.
             pricing: Per-1M-token rates used for `cost_usd`.
+            settings: App config used to bind Langfuse before the traced client.
         """
+        langfuse_client(settings)
         self._client = AsyncOpenAI(api_key=api_key, timeout=timeout_s)
         self._model = model
         self._timeout_s = timeout_s
         self._pricing = pricing or ModelPricing()
 
     async def complete(self, request: LLMRequest) -> LLMResponse:
-
         """Run a chat completion and map SDK errors to `LLMError` types.
 
         Args:

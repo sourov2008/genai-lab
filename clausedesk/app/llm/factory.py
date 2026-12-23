@@ -38,6 +38,7 @@ def make_llm_provider(settings: Settings) -> LLMProvider:
             settings.openai_model,
             settings.llm_timeout_s,
             pricing=settings.model_pricing.get(settings.openai_model),
+            settings=settings,
         )
         if settings.groq_api_key:
             secondary = GroqProvider(

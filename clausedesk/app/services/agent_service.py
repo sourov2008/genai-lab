@@ -16,6 +16,7 @@ except ImportError:
 
 from app.core.config import get_settings
 from app.llm.base import LLMProvider, LLMRequest, LLMResponse, Message
+from app.llm.observability import langfuse_client
 from app.models import Contract, PromptRun
 from app.services.agent_tools import (
     TOOL_SCHEMAS,
@@ -140,17 +141,6 @@ async def _persist_agent_prompt_run(
     return prompt_run
 
 
-def _langfuse_client() -> Langfuse:
-    """Return a Langfuse client that no-ops when keys are missing."""
-    settings = get_settings()
-    enabled = bool(settings.langfuse_public_key and settings.langfuse_secret_key)
-    return Langfuse(
-        public_key=settings.langfuse_public_key or None,
-        secret_key=settings.langfuse_secret_key or None,
-        tracing_enabled=enabled,
-    )
-
-
 def _start_tool_span(langfuse: Langfuse, tool_name: str):
     """Open a current span for one tool call (v4 `start_as_current_span` or v5)."""
     start_span = getattr(langfuse, "start_as_current_span", None)
@@ -182,7 +172,7 @@ async def run_compliance_check(
         model stops.
     """
     tools_called: list[str] = []
-    langfuse = _langfuse_client()
+    langfuse = langfuse_client(get_settings())
     messages: list[Message] = [
         Message(role="system", content=_SYSTEM_PROMPT),
         Message(
@@ -233,8 +223,8 @@ async def run_compliance_check(
             response=response,
             latency_ms=latency_ms,
         )
-        print(f"[Step {step+1}] LLM Tool Calls: {response.tool_calls}")
-        print(f"[Step {step+1}] LLM Text: {response.text}")
+        print(f"[Step {step + 1}] LLM Tool Calls: {response.tool_calls}")
+        print(f"[Step {step + 1}] LLM Text: {response.text}")
         if not response.tool_calls:
             return {
                 "status": "success",
