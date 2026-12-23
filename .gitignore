@@ -71,7 +71,12 @@ Thumbs.db
 !clausedesk/evals/*.csv
 
 # ==========================================
-# 6. Override ML models ignore for actual Python code
+# 6. Career / application materials (local only)
+# ==========================================
+clausedesk/docs/career/
+
+# ==========================================
+# 7. Override ML models ignore for actual Python code
 # ==========================================
 !clausedesk/app/models/
 !clausedesk/app/models/**
